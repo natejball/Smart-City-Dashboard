@@ -100,6 +100,7 @@ body.capture{background:#fff}
 #recoveryMinute{width:clamp(110px,24vw,360px)}#recoveryClock{font-variant-numeric:tabular-nums}#waterEnergy{max-width:100%}
 #energyStudy{display:grid;gap:14px;margin:14px 0;min-width:0}
 .compute-form label{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0}.compute-form input{font:inherit;width:38%;min-width:0;max-width:220px;padding:6px;border:1px solid #72857a;border-radius:5px;background:#fffdf4}.compute-form h3{padding-top:10px}#computeWork{max-width:620px}#computeCards>.chart{align-self:start}#computeCards dt,#computePreview dt{white-space:normal}#computeCards dl div,#computePreview div{gap:10px}
+#buildingCards>.chart{align-self:start}#buildingCards dt,#buildingPreview dt{white-space:normal}#buildingCards dl div,#buildingPreview div{gap:10px}#buildingWeather{max-width:620px}
 #mobilityForm label,#mobilityDemand label{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0}
 #mobilityForm input,#mobilityDemand input{font:inherit;min-width:0;width:40%;max-width:220px;padding:6px;border:1px solid #72857a;border-radius:5px;background:#fffdf4}
 #mobilityCards>.chart{align-self:start}#mobilityCards dl div,#mobilityPreview div{gap:10px}#mobilityCards dt,#mobilityPreview dt{white-space:normal}#mobilityForm h3{margin-top:18px!important}#mobilityDemand{max-width:620px}
@@ -185,7 +186,31 @@ body.capture{background:#fff}
 <section class="chart water-summary"><h2>Design performance</h2><p id="computePreviewTime"></p><dl id="computePreview"></dl>
 <div class="water-actions"><button id="computeLoadA">Test as Design A</button><button id="computeLoadB">Test as Design B</button></div></section></div>
 <section class="chart"><h2>Saved data center designs</h2><p>Saved in this browser on this device.</p><div id="savedCompute" class="water-actions"></div></section></section>
+<section id="buildingBuilder" class="water-stack" hidden aria-label="Building designer">
+<div class="builder-layout"><form id="buildingForm" class="chart compute-form"><h2>District building design</h2>
+<label>Design name<input name="name" maxlength="64" required></label>
+<h3>Passive design</h3><div id="envelopeFields"></div>
+<h3>District cooling system</h3><div id="hvacFields"></div>
+<div class="water-actions"><button id="buildingSave">Save design</button><button type="button" id="buildingNew">New design</button></div><output id="buildingStatus" role="status"></output></form>
+<section class="chart water-summary"><h2>Design performance</h2><p id="buildingPreviewTime"></p><dl id="buildingPreview"></dl>
+<div class="water-actions"><button id="buildingLoadA">Test as Design A</button><button id="buildingLoadB">Test as Design B</button></div></section></div>
+<section class="chart"><h2>Saved building designs</h2><p>Saved in this browser on this device.</p><div id="savedBuildings" class="water-actions"></div></section></section>
+
 <section id="lab" hidden><div id="domainBar" role="group" aria-label="Lab domains"></div>
+<section id="buildingLab" class="water-stack" hidden aria-label="Bioclimatic building comparison">
+<section class="chart"><h2>Bioclimatic building comparison</h2><p id="buildingPeriod"></p><button id="labBuildingBuilder">Design a building system</button>
+<details><summary>Shared comfort target, power limit and price</summary><form id="buildingWeather" class="compute-form"><div id="buildingSharedFields"></div>
+<div class="water-actions"><button>Apply to both designs</button><button type="button" id="buildingStress">Test a 75 MW cooling limit</button></div><output id="buildingWeatherStatus" role="status"></output></form></details></section>
+<div class="builder-layout" id="buildingCards"></div>
+<details id="buildingTrace" class="chart water-fold"><summary>Indoor temperature and cooling through the event</summary>
+<label>Show <select id="buildingMetric"><option value="indoor">Indoor temperature (°F)</option><option value="power">District cooling electricity (MW)</option></select></label>
+<div class="chart-key"><span>Design A</span><span>Design B</span></div><svg id="buildingPlot" role="img"></svg><p id="buildingReading"></p></details>
+<details class="chart water-fold"><summary>Building model and assumptions</summary>
+<p>Each design represents the same district. The scenario supplies the baseline indoor temperature and district cooling electricity at each minute. The reference system delivers three units of cooling per unit of electricity (COP 3). The model assigns 40% of that cooling need to heat entering through the envelope, 35% to sunlight and 25% to other gains. Insulation and exterior shade reduce their respective shares. The controls describe effective reductions in heat gain across the district.</p>
+<p>Both designs start at the scenario’s indoor temperature. Limited cooling leaves heat in the building mass. Each additional indoor degree reduces net heat inflow by 3 MW thermal at the reference envelope. Better insulation reduces that exchange. Spare cooling aims to remove accumulated heat over 30 minutes. Thermal storage is an effective district heat capacity in MWh thermal per °F. The comfort ceiling counts occupied minutes above the chosen temperature. It does not control the thermostat.</p>
+<p>Results cover 14:00–17:00 MST. Energy and cost count each elapsed minute at its ending power. The scenario baseline is the thermostat target trajectory. These illustrative assumptions cover occupied cooling only. Team measurements can refine the gains, thermal capacity and equipment ratings. <a href="https://www.energy.gov/sites/prod/files/guide_to_passive_solar_home_design.pdf">U.S. Department of Energy guide to passive solar design</a></p></details>
+<details class="chart water-fold" id="buildingBaseline"><summary>Compare baseline scenarios</summary></details></section>
+
 <section id="computeLab" class="water-stack" hidden aria-label="Data center comparison">
 <section class="chart"><h2>Data center design comparison</h2><p id="computePeriod"></p><button id="labComputeBuilder">Design a data center</button>
 <details><summary>Workload, utility limits and prices</summary><form id="computeWork" class="compute-form"><div id="computeSharedFields"></div>
@@ -234,6 +259,7 @@ body.capture{background:#fff}
 <table><thead><tr><th scope="col">Domain metric</th><th scope="col" id="overviewCurrent"></th><th scope="col" id="overviewRef"></th></tr></thead><tbody id="overviewRows"></tbody></table></section>
 <section id="energyStudy" class="energy-stack"><section class="chart"><h2>Battery design comparison</h2><p id="energyPeriod"></p><button type="button" id="labOpenBuilder">Design a battery</button></section>
 <div class="designs" id="designs"></div>
+<details class="chart"><summary>Which building design supplies the district cooling load?</summary><label>District cooling <select id="buildingEnergy"><option value="off">Scenario baseline</option><option value="A">Building Design A</option><option value="B">Building Design B</option></select></label><p id="buildingEnergyRead"></p></details>
 <details class="chart" id="computeEnergyPanel"><summary>Which data center is included in city load?</summary><label>Campus <select id="computeEnergy"><option value="off">Baseline dry campus</option><option value="A">Compute Design A</option><option value="B">Compute Design B</option></select></label><p id="computeEnergyRead"></p></details>
 <details class="chart" id="purchases"><summary>How do extra grid purchases affect cost and coverage?</summary>
 <label>Extra import capacity <select id="extraImport"><option value="0">Off · existing grid only</option><option value="25">25 MW</option><option value="50">50 MW</option><option value="100">100 MW</option><option value="full">Cover all remaining demand</option></select></label>
@@ -295,6 +321,12 @@ function baseSample(id,minute){
 }
 function sample(id,minute){
  const frame=baseSample(id,minute);
+ frame.coolingDelta=0;
+ if(buildingEnergy.value!=='off'){
+  const slot=buildingSlots[buildingEnergy.value==='A'?0:1];
+  frame.coolingDelta=buildingRun(slot,id).frames[minute].power-frame.at('cooling');
+  frame.load+=frame.coolingDelta;
+ }
  if(computeEnergy.value!=='off')frame.load+=linkedCompute(computeEnergy,id).frames[minute].power-frame.compute;
  if(waterEnergy.value!=='off'){
   const slot=waterSlots[waterEnergy.selectedIndex-1];
@@ -304,7 +336,7 @@ function sample(id,minute){
  frame.battery=Math.max(0,frame.load-frame.at('solar')-design.gridImportLimit);
  return frame;
 }
-let building=['battery','water-design','mobility-design','compute-design'].includes(saved.get('view'))?saved.get('view'):null;
+let building=['battery','water-design','mobility-design','compute-design','building-design'].includes(saved.get('view'))?saved.get('view'):null;
 const limits=[100000,1000000,100];
 function setRating(select,index,value){
  if(!Array.from(select.options).some(option=>Number(option.value)===value))select.add(new Option(value+[' MW',' MWh','%'][index],value));
@@ -556,9 +588,9 @@ plot.onkeydown=e=>{
  const keys={ArrowLeft:minute-1,ArrowRight:minute+1,ArrowDown:minute-1,ArrowUp:minute+1,Home:0,End:duration,PageUp:minute+5,PageDown:minute-5};
  if(Object.hasOwn(keys,e.key)){e.preventDefault();seek(keys[e.key])}
 };
-function domainReadings({at,compute,load,battery,waterMW}){
+function domainReadings({at,compute,load,battery,waterMW,coolingDelta=0}){
  return [
- ['Energy',[row('Total load',load,'MW',1),row('Municipal load',at('city'),'MW',1),row('Solar output',at('solar'),'MW',1),row('Battery discharge',battery,'MW',1),row('Grid imports',load-at('solar')-battery,'MW',1),row('Added water facility',waterMW,'MW',3),row('Campus in city total',load-at('city')-waterMW,'MW',1)],'Total load adds municipal, compute and any selected water facility loads. Imports are capped at '+design.gridImportLimit+' MW. Battery discharge is the power required to balance the model. Installed battery capacity remains to be sized.'],
+ ['Energy',[row('Total load',load,'MW',1),row('Municipal load',at('city')+coolingDelta,'MW',1),row('Solar output',at('solar'),'MW',1),row('Battery discharge',battery,'MW',1),row('Grid imports',Math.max(0,load-at('solar')-battery),'MW',1),row('Added water facility',waterMW,'MW',3),row('Campus in city total',load-at('city')-coolingDelta-waterMW,'MW',1)],'Total load adds municipal, compute and any selected water facility loads. Imports are capped at '+design.gridImportLimit+' MW. Battery discharge is the power required to balance the model. Installed battery capacity remains to be sized.'],
  ['Water',[row('Demand rate',averageDemand*at('water'),'MGD',1),row('Average daily demand',averageDemand,'MGD',1),row('Supply placeholder',design.waterSupply,'MGD',1),row('Distribution loss',at('loss'),'%',1)],'MGD means million gallons per day. Demand is a flow rate. The 18 MGD supply placeholder is 9.3 MGD below average demand. CIRA supply sizing is pending.'],
  ['Mobility',[row('Freight throughput',at('freight'),'trucks/h'),row('Shuttle headway',at('headway'),'min',1),row('C-V2X latency',at('delay'),'ms')],'Freight uses a proposed I-11 logistics corridor. Headway is the interval between neighborhood shuttles. Latency models vehicle-to-infrastructure message delivery.'],
  ['Data / Compute',[row('Facility power',compute,'MW',1),row('Power usage effectiveness',at('pue'),'ratio',2),row('Site cooling WUE',0,'L/kWh',2)],'PUE divides facility power by the fixed '+design.itLoad+' MW IT load. The dry heat-rejection design assumes zero operational cooling-water consumption onsite per IT kWh. Electrical generation and construction water are outside this boundary.'],
@@ -953,18 +985,18 @@ for(const slot of waterSlots){
  card.querySelector('.water-energy').onclick=()=>{waterEnergy.value=slot.slot;domain='energy';byId('energyWaterPanel').open=true;update();waterEnergy.focus()};
  slot.card=card;byId('waterCards').append(card);
 }
-function drawWaterPlot(svg,series,minute,stacked,unit,reading){
+function drawWaterPlot(svg,series,minute,stacked,unit,reading,floor=0){
  const width=Math.max(240,svg.clientWidth),left=48,right=width-14,bottom=150;
  const horizon=series[0].length-1;
- const peak=Math.max(...series.flat()),limit=peak>0?peak:1;
- const x=m=>left+(right-left)*m/horizon,y=v=>bottom-v*(bottom-18)/limit;
+ const peak=Math.max(...series.flat()),limit=peak>floor?peak:floor+1;
+ const x=m=>left+(right-left)*m/horizon,y=v=>bottom-(v-floor)*(bottom-18)/(limit-floor);
  svg.setAttribute('viewBox','0 0 '+width+' 180');svg.setAttribute('aria-label',reading);svg.replaceChildren();
  function add(tag,attrs,label){
   const el=document.createElementNS('http://www.w3.org/2000/svg',tag);
   for(const [attr,val] of Object.entries(attrs))el.setAttribute(attr,val);
   if(label!==undefined)el.textContent=label;svg.append(el);
  }
- for(const level of [0,limit/2,limit]){
+ for(const level of [floor,(floor+limit)/2,limit]){
   add('line',{x1:left,x2:right,y1:y(level),y2:y(level),class:'gridline'});
   add('text',{x:left-5,y:y(level)+4,'text-anchor':'end'},fmt(level));
  }
@@ -1414,6 +1446,157 @@ function renderComputeLab(id,m){
 }
 byId('computeMetric').onchange=update;
 for(const key of ['computeTrace','computeBaseline'])byId(key).ontoggle=()=>{if(lab&&domain==='compute'&&byId(key).open)render()};
+const buildingFields=[
+ ['shade','Solar heat gain blocked by exterior shade (%)',0,0,100,'envelopeFields'],
+ ['insulation','Envelope heat gain reduction (%)',0,0,100,'envelopeFields'],
+ ['mass','Effective thermal storage (MWh thermal/°F)',30,5,500,'envelopeFields'],
+ ['cop','Cooling efficiency (COP)',3,1,8,'hvacFields'],
+ ['capacity','Installed cooling capacity (MW thermal)',500,0,2000,'hvacFields']
+];
+const comfortFields=[
+ ['ceiling','Occupied indoor temperature ceiling (°F)',80,65,95,'buildingSharedFields'],
+ ['limit','District cooling power available (MW electric)',200,0,1000,'buildingSharedFields'],
+ ['price','Electricity price ($/MWh)',80.5,0,10000,'buildingSharedFields']
+];
+const buildingDefault={name:'Reference envelope',...numericInputs(buildingFields)};
+const passiveDesign={...buildingDefault,name:'Shaded, insulated district',shade:60,insulation:35,mass:50,cop:3.8};
+const comfortDefault=numericInputs(comfortFields),buildingForm=byId('buildingForm'),comfortForm=byId('buildingWeather');
+let comfort=savedValues('comfort',comfortFields)||comfortDefault;
+fillFields(comfortForm,comfort);
+comfortForm.onsubmit=e=>{
+ e.preventDefault();
+ const next=formValues(comfortForm,comfortFields);
+ if(next){comfort=next;update();byId('buildingWeatherStatus').textContent='Applied to both designs.'}
+};
+comfortForm.oninput=()=>{byId('buildingWeatherStatus').textContent='Changes pending.'};
+byId('buildingStress').onclick=()=>{comfortForm.elements.namedItem('limit').value=75;comfortForm.requestSubmit()};
+const buildingEnergy=byId('buildingEnergy');
+buildingEnergy.value=['A','B'].includes(saved.get('buildingEnergy'))?saved.get('buildingEnergy'):'off';
+buildingEnergy.onchange=update;
+
+function simulateBuildings(d,id,conditions){
+ const frames=[];
+ let storedHeat=0,energy=0,baselineEnergy=0,above=0,peakIndoor=-Infinity,peakPower=0,firstAbove=null;
+ const gainFraction=1-0.35*d.shade/100-0.40*d.insulation/100;
+ const conductance=3*(1-d.insulation/100);
+ for(let m=0;m<=duration;m++){
+  const {at}=baseSample(id,m);
+  const baseline=at('cooling'),offset=storedHeat/d.mass;
+  const gains=baseline*3*gainFraction-offset*conductance;
+  const desired=Math.max(0,gains+storedHeat/0.5);
+  const delivered=Math.min(desired,d.capacity,conditions.limit*d.cop);
+  const power=delivered/d.cop;
+  if(m){
+   storedHeat=Math.max(0,storedHeat+(gains-delivered)/60);
+   energy+=power/60;baselineEnergy+=baseline/60;
+  }
+  const indoor=at('indoor')+storedHeat/d.mass;
+  if(m && indoor>conditions.ceiling+epsilon){above++;if(firstAbove===null)firstAbove=m}
+  peakIndoor=Math.max(peakIndoor,indoor);peakPower=Math.max(peakPower,power);
+  frames.push({indoor,power});
+ }
+ return {frames,energy,baselineEnergy,above,peakIndoor,peakPower,firstAbove,cost:energy*conditions.price};
+}
+function buildingRun(slot,id){
+ if(slot.lastDesign!==slot.design||slot.lastComfort!==comfort){
+  slot.runs=new Map();slot.lastDesign=slot.design;slot.lastComfort=comfort;
+ }
+ if(!slot.runs.has(id))slot.runs.set(id,simulateBuildings(slot.design,id,comfort));
+ return slot.runs.get(id);
+}
+function buildingMetrics(run,m){
+ return [['Indoor at '+time(m)+' MST',run.frames[m].indoor.toFixed(1)+' °F'],
+  ['Cooling at '+time(m)+' MST',fmt(run.frames[m].power)+' MW'],
+  ['Peak indoor temperature',run.peakIndoor.toFixed(1)+' °F'],
+  ['Time above '+fmt(comfort.ceiling)+' °F',run.above+' min'],
+  ['Three-hour cooling electricity',fmt(run.energy)+' MWh'],['Three-hour electricity cost',dollars.format(run.cost)]];
+}
+function buildingConditions(id){
+ return scenarios[id].name+' · 14:00–17:00 MST · '+fmt(comfort.ceiling)+' °F comfort ceiling · '+fmt(comfort.limit)+' MW cooling power available';
+}
+const buildingPrefix='belmont.buildings.v1.';
+let editingBuilding=null;
+function fillBuilding(d,key=null){
+ fillFields(buildingForm,d);editingBuilding=key;
+ byId('buildingSave').textContent=key?'Save changes':'Save design';byId('buildingStatus').textContent='';
+}
+function listBuildings(){
+ const list=byId('savedBuildings');list.replaceChildren();
+ try{
+  for(const key of Object.keys(localStorage).filter(k=>k.startsWith(buildingPrefix)).sort()){
+   let d;try{d=numericValues(JSON.parse(localStorage.getItem(key)),buildingFields,true)}catch{continue}
+   if(!d)continue;
+   const button=document.createElement('button');button.textContent=d.name;
+   button.onclick=()=>{fillBuilding(d,key);update();buildingForm.elements.namedItem('name').focus()};list.append(button);
+  }
+  if(!list.childElementCount)list.textContent='No saved building designs yet.';
+ }catch{list.textContent='Saved designs are unavailable in this browser.'}
+}
+function openBuildingDesigner(d){
+ fillBuilding(d);listBuildings();building='building-design';lab=false;update();buildingForm.elements.namedItem('name').focus();
+}
+function openBuildingLab(){
+ building=null;lab=true;domain='buildings';update();byId('domainBar').querySelector('[value="buildings"]').focus();
+}
+function renderBuildingBuilder(){
+ const d=formValues(buildingForm,buildingFields,true);
+ byId('buildingPreviewTime').textContent=buildingConditions(selector.value);
+ for(const key of ['buildingSave','buildingLoadA','buildingLoadB'])byId(key).disabled=!d;
+ if(d)renderMetricList(byId('buildingPreview'),buildingMetrics(simulateBuildings(d,selector.value,comfort),Number(slider.value)));
+ else byId('buildingPreview').textContent='Enter a name and valid specifications to preview this design.';
+}
+buildingForm.oninput=()=>{byId('buildingStatus').textContent='';renderBuildingBuilder()};
+buildingForm.onsubmit=e=>{
+ e.preventDefault();const d=formValues(buildingForm,buildingFields,true);if(!d)return;
+ try{
+  const key=editingBuilding||buildingPrefix+crypto.randomUUID();localStorage.setItem(key,JSON.stringify(d));
+  fillBuilding(d,key);listBuildings();byId('buildingStatus').textContent='Saved '+d.name;
+ }catch{byId('buildingStatus').textContent='Could not save in this browser. You can still test this design.'}
+};
+byId('buildingNew').onclick=byId('labBuildingBuilder').onclick=()=>openBuildingDesigner(buildingDefault);
+fillBuilding(buildingDefault);if(building==='building-design')listBuildings();
+window.addEventListener('storage',e=>{if(building==='building-design'&&(!e.key||e.key.startsWith(buildingPrefix)))listBuildings()});
+const buildingSlots=['A','B'].map(letter=>{
+ const custom=savedValues('building'+letter,buildingFields,true);
+ const card=document.createElement('article');card.className='chart water-summary';
+ card.innerHTML='<h3></h3><p class="water-outcome"></p><dl></dl><div class="water-actions"><button>Edit design</button><button>Test load in Energy</button></div><details><summary>District energy and comfort details</summary><dl></dl></details>';
+ const slot={letter,design:custom||(letter==='A'?buildingDefault:passiveDesign),custom:!!custom,card};
+ const [edit,energy]=card.querySelectorAll('button');
+ edit.setAttribute('aria-label','Edit Building Design '+letter);edit.onclick=()=>openBuildingDesigner(slot.design);
+ energy.setAttribute('aria-label','Test Building Design '+letter+' in Energy');
+ energy.onclick=()=>{buildingEnergy.value=letter;domain='energy';buildingEnergy.closest('details').open=true;update();buildingEnergy.focus()};
+ byId('buildingCards').append(card);
+ byId('buildingLoad'+letter).onclick=()=>{
+  const d=formValues(buildingForm,buildingFields,true);
+  if(d){slot.design=d;slot.custom=true;openBuildingLab()}
+ };
+ return slot;
+});
+function renderBuildingLab(id,m){
+ byId('buildingPeriod').textContent=buildingConditions(id);
+ for(const slot of buildingSlots){
+  const run=buildingRun(slot,id),card=slot.card;
+  card.querySelector('h3').textContent='Design '+slot.letter+' · '+slot.design.name;
+  const outcome=card.querySelector('p');
+  outcome.textContent=run.above?run.above+' min above the comfort ceiling':'Within the comfort ceiling for all 180 min';
+  outcome.classList.toggle('short',run.above>0);
+  renderMetricList(card.querySelector('dl'),buildingMetrics(run,m));
+  renderMetricList(card.querySelector('details dl'),[['First minute above ceiling',run.firstAbove===null?'None':time(run.firstAbove)+' MST'],
+   ['Peak district cooling',fmt(run.peakPower)+' MW'],['Scenario baseline electricity',fmt(run.baselineEnergy)+' MWh'],
+   ['Electricity change from baseline',fmt(run.energy-run.baselineEnergy)+' MWh']]);
+ }
+ if(byId('buildingTrace').open){
+  const key=byId('buildingMetric').value,unit=key==='indoor'?'°F':'MW';
+  const traces=buildingSlots.map(s=>buildingRun(s,id).frames.map(f=>f[key]));
+  const reading=time(m)+' MST · '+traces.map((v,i)=>'Design '+buildingSlots[i].letter+' '+fmt(v[m])+' '+unit).join(' · ');
+  const floor=key==='indoor'?Math.floor(Math.min(...traces.flat())/5)*5-1:0;
+  drawWaterPlot(byId('buildingPlot'),traces,m,false,unit,reading,floor);byId('buildingReading').textContent=reading;
+ }
+}
+if(saved.get('buildingMetric')==='power')byId('buildingMetric').value='power';
+byId('buildingMetric').onchange=update;
+for(const key of ['buildingTrace','buildingBaseline'])byId(key).ontoggle=()=>{if(lab&&domain==='buildings'&&byId(key).open)render()};
+
 function render(){
  const minute=Number(slider.value),id=selector.value;
  const frame=sample(id,minute),{end,at,load,battery}=frame;
@@ -1422,36 +1605,42 @@ function render(){
  document.querySelector('nav').hidden=building;byId('note').hidden=building;
  byId('mobilityBuilder').hidden=building!=='mobility-design';
  if(building==='mobility-design')renderMobilityBuilder();
+ byId('buildingBuilder').hidden=building!=='building-design';
+ if(building==='building-design')renderBuildingBuilder();
  byId('computeBuilder').hidden=building!=='compute-design';
  if(building==='compute-design')renderComputeBuilder();
  if(building==='battery')renderBuilder();
  if(building==='water-design')renderWaterBuilder();
 
  byId('opsTab').setAttribute('aria-pressed',String(!lab&&!building));byId('labTab').setAttribute('aria-pressed',String(lab));
- document.querySelector('h1').textContent=building==='compute-design'?'Data Center Design':building==='mobility-design'?'Mobility System Design':building==='water-design'?'Water System Design':building==='battery'?'Battery Design':lab?'Scenario Lab':'City Operations';
+ document.querySelector('h1').textContent=building==='building-design'?'Bioclimatic Building Design':building==='compute-design'?'Data Center Design':building==='mobility-design'?'Mobility System Design':building==='water-design'?'Water System Design':building==='battery'?'Battery Design':lab?'Scenario Lab':'City Operations';
  document.title='Belmont | '+document.querySelector('h1').textContent;
  byId('testLoad').hidden=lab;
  byId('energyStudy').hidden=domain!=='energy';byId('domainStudy').hidden=['energy','overview'].includes(domain);
  const baseline=byId('waterBaseline'),reference=byId('referenceControl'),study=byId('domainStudy');
- const referenceFold={water:baseline,mobility:byId('mobilityBaseline'),compute:byId('computeBaseline')}[domain];
+ const referenceFold={water:baseline,mobility:byId('mobilityBaseline'),compute:byId('computeBaseline'),buildings:byId('buildingBaseline')}[domain];
  if(referenceFold&&study.parentElement!==referenceFold)referenceFold.append(reference,study);
  if(!referenceFold&&study.parentElement!==byId('lab')){baseline.after(reference);byId('energyStudy').after(study)}
  byId('mobilityLab').hidden=domain!=='mobility';
+ byId('buildingLab').hidden=domain!=='buildings';
  byId('computeLab').hidden=domain!=='compute';
  baseline.hidden=domain!=='water';byId('overview').hidden=domain!=='overview';reference.hidden=domain==='energy';
  byId('waterExperiment').hidden=domain!=='water';byId('waterLab').hidden=domain!=='water';
  for(const button of byId('domainBar').children)button.setAttribute('aria-pressed',button.value===domain);
  if(lab && domain==='energy'){
+  byId('buildingEnergyRead').textContent=buildingEnergy.value==='off'?'Both battery tests use the scenario’s baseline district cooling.':
+   'Building Design '+buildingEnergy.value+' replaces '+fmt(at('cooling'))+' MW of baseline district cooling with '+fmt(at('cooling')+frame.coolingDelta)+' MW at '+time(minute)+' MST in both battery tests.';
   const campus=linkedCompute(computeEnergy,id);
   byId('computeEnergyRead').textContent=campus?'Compute Design '+computeEnergy.value+' replaces the baseline campus with '+fmt(campus.frames[minute].power)+' MW at '+time(minute)+' MST. Both batteries see the revised city load.':'Both batteries include the baseline dry campus. Select a design to replace its load in the city forecast.';
   const selected=waterSlots[waterEnergy.selectedIndex-1];
   const importSetting=extraImport.value==='0'?'off':extraImport.value==='full'?'full coverage':extraImport.value+' MW limit';
-  byId('energyPeriod').textContent=scenarios[id].name+' · Results for 14:00–17:00 MST · Extra imports '+importSetting+(campus?' · Compute Design '+computeEnergy.value:'')+(selected?' · Water Design '+selected.slot+' connected':'');
+  byId('energyPeriod').textContent=scenarios[id].name+' · Results for 14:00–17:00 MST · Extra imports '+importSetting+(campus?' · Compute Design '+computeEnergy.value:'')+(selected?' · Water Design '+selected.slot+' connected':'')+(buildingEnergy.value==='off'?'':' · Building Design '+buildingEnergy.value);
   if(selected){
    const run=waterRun(selected,id),f=run.frames[minute];
    byId('waterEnergyRead').textContent='Design '+selected.slot+' · '+selected.design.name+' adds '+fmt(f.waterMW)+' MW at '+time(minute)+' MST ('+fmt(f.pumpMW)+' MW pumping and '+fmt(f.treatmentMW)+' MW treatment). Three-hour electricity: '+fmt(run.electricity)+' MWh.';
   }else byId('waterEnergyRead').textContent='Select a water design to include its minute-by-minute electricity demand in both battery tests.';
-  byId('balance').textContent=load.toFixed(1)+' MW load − '+at('solar').toFixed(1)+' MW solar − '+(load-at('solar')-battery).toFixed(1)+' MW imports = '+battery.toFixed(1)+' MW required from storage.';
+  const solarUsed=Math.min(at('solar'),load);
+  byId('balance').textContent=load.toFixed(1)+' MW load − '+solarUsed.toFixed(1)+' MW solar used − '+(load-solarUsed-battery).toFixed(1)+' MW imports = '+battery.toFixed(1)+' MW required from storage.';
   const series=Array.from({length:duration+1},(_,m)=>sample(id,m));
   const results=designs.map(d=>dispatch(d,series,minute));
   if(byId('energyShortfall').open)drawChart(results,minute);
@@ -1463,6 +1652,7 @@ function render(){
  if(lab && !byId('domainStudy').hidden)renderStudy(id,minute,bands);
  if(lab && domain==='water'){renderConservation(averageDemand*at('water'));renderWaterLab(id,minute)}
  if(lab && domain==='mobility')renderMobilityLab(id,minute);
+ if(lab && domain==='buildings')renderBuildingLab(id,minute);
  if(lab && domain==='compute')renderComputeLab(id,minute);
  if(lab && domain==='water'){
   const campus=linkedCompute(computeWater,id);
@@ -1488,6 +1678,13 @@ function render(){
     section.querySelector('button').onclick=openMobilityLab;section.querySelectorAll('button')[1].onclick=()=>openMobilityDesigner(mobilitySlots[0].design);
     article.append(section);
    }
+   if(name==='Bioclimatic buildings'){
+    const labels=article.querySelectorAll('dt');labels[1].textContent='Baseline indoor temperature';labels[2].textContent='Baseline district cooling';
+    const section=document.createElement('section');section.className='water-summary';
+    section.innerHTML='<h3>Modeled buildings · Design A</h3><p></p><dl id="buildingOps"></dl><div class="water-actions"><button>Compare building designs</button><button>Design a building system</button></div>';
+    const [test,edit]=section.querySelectorAll('button');test.onclick=openBuildingLab;edit.onclick=()=>openBuildingDesigner(buildingSlots[0].design);
+    article.append(section);
+   }
    if(name==='Data / Compute'){
     article.querySelector('dt').textContent='Baseline facility power';
     const section=document.createElement('section');section.className='water-summary';
@@ -1498,6 +1695,9 @@ function render(){
  }
  bands.forEach(([,rows],i)=>rows.forEach(([,value,unit],j)=>{grid.children[i].querySelectorAll('dd')[j].innerHTML=value+' <small>'+unit+'</small>'}));
  if(!lab&&!building){
+  const buildingSlot=buildingSlots[0],bf=buildingRun(buildingSlot,id).frames[minute],buildingOps=byId('buildingOps');
+  buildingOps.previousElementSibling.textContent=buildingSlot.design.name;
+  renderMetricList(buildingOps,[['Occupied indoor temperature',bf.indoor.toFixed(1)+' °F'],['District cooling electricity',fmt(bf.power)+' MW']]);
   const computeSlot=computeSlots[0],cf=computeRun(computeSlot,id).frames[minute],details=byId('computeOps');
   details.previousElementSibling.textContent=computeSlot.design.name;
   renderMetricList(details,[['IT load served',fmt(cf.it)+' MW'],['Facility power',fmt(cf.power)+' MW'],['Cooling water',fmt(cf.water)+' L/min'],['Batch work waiting',fmt(cf.queue)+' MWh IT']]);
@@ -1526,6 +1726,10 @@ function render(){
  for(const d of designs)if(d.custom)hash+='&'+d.name+'design='+encodeURIComponent(JSON.stringify(d.custom));
  for(const slot of waterSlots)if(slot.custom)hash+='&water'+slot.slot+'='+encodeURIComponent(JSON.stringify(slot.design));
  for(const slot of mobilitySlots)if(slot.custom)hash+='&mobility'+slot.letter+'='+encodeURIComponent(JSON.stringify(slot.design));
+ for(const slot of buildingSlots)if(slot.custom)hash+='&building'+slot.letter+'='+encodeURIComponent(JSON.stringify(slot.design));
+ if(Object.keys(comfortDefault).some(k=>comfort[k]!==comfortDefault[k]))hash+='&comfort='+encodeURIComponent(JSON.stringify(comfort));
+ if(byId('buildingMetric').value==='power')hash+='&buildingMetric=power';
+ if(buildingEnergy.value!=='off')hash+='&buildingEnergy='+buildingEnergy.value;
  for(const slot of computeSlots)if(slot.custom)hash+='&compute'+slot.letter+'='+encodeURIComponent(JSON.stringify(slot.design));
  if(Object.keys(workDefault).some(k=>computeWorkload[k]!==workDefault[k]))hash+='&computeWork='+encodeURIComponent(JSON.stringify(computeWorkload));
  for(const select of [computeEnergy,computeWater])if(select.value!=='off')hash+='&'+select.id+'='+select.value;
@@ -1542,7 +1746,7 @@ for(const id of ['energyShortfall','energySizing','energySupply']){
 }
 byId('testLoad').onclick=()=>{domain='energy';lab=true;update();byId('labTab').focus()};
 byId('opsTab').onclick=()=>{building=false;lab=false;update()};
-byId('labTab').onclick=()=>{if(!lab)domain=building==='compute-design'?'compute':building==='mobility-design'?'mobility':building==='water-design'?'water':building==='battery'?'energy':'overview';building=false;lab=true;update()};
+byId('labTab').onclick=()=>{if(!lab)domain=building==='building-design'?'buildings':building==='compute-design'?'compute':building==='mobility-design'?'mobility':building==='water-design'?'water':building==='battery'?'energy':'overview';building=false;lab=true;update()};
 byId('share').onclick=async()=>{stop();try{await navigator.clipboard.writeText(location.href);byId('copied').textContent=' Link copied'}catch{byId('copied').textContent=' Copy the address from your browser'}};
 // Scale the drawing surface to its layout width on high-density screens.
 function surface(canvas){
