@@ -100,6 +100,7 @@ body.capture{background:#fff}
 #recoveryMinute{width:clamp(110px,24vw,360px)}#recoveryClock{font-variant-numeric:tabular-nums}#waterEnergy{max-width:100%}
 #energyStudy{display:grid;gap:14px;margin:14px 0;min-width:0}
 .compute-form label{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0}.compute-form input{font:inherit;width:38%;min-width:0;max-width:220px;padding:6px;border:1px solid #72857a;border-radius:5px;background:#fffdf4}.compute-form h3{padding-top:10px}#computeWork{max-width:620px}#computeCards>.chart{align-self:start}#computeCards dt,#computePreview dt{white-space:normal}#computeCards dl div,#computePreview div{gap:10px}
+#wasteCards>.chart{align-self:start}#wasteCards dt,#wastePreview dt{white-space:normal}#wasteCards dl div,#wastePreview div{gap:10px}#wasteTest{max-width:620px}
 #buildingCards>.chart{align-self:start}#buildingCards dt,#buildingPreview dt{white-space:normal}#buildingCards dl div,#buildingPreview div{gap:10px}#buildingWeather{max-width:620px}
 #mobilityForm label,#mobilityDemand label{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0}
 #mobilityForm input,#mobilityDemand input{font:inherit;min-width:0;width:40%;max-width:220px;padding:6px;border:1px solid #72857a;border-radius:5px;background:#fffdf4}
@@ -196,7 +197,31 @@ body.capture{background:#fff}
 <div class="water-actions"><button id="buildingLoadA">Test as Design A</button><button id="buildingLoadB">Test as Design B</button></div></section></div>
 <section class="chart"><h2>Saved building designs</h2><p>Saved in this browser on this device.</p><div id="savedBuildings" class="water-actions"></div></section></section>
 
+<section id="wasteBuilder" class="water-stack" hidden aria-label="Waste system designer">
+<div class="builder-layout"><form id="wasteForm" class="chart compute-form"><h2>Waste system design</h2>
+<label>Design name<input name="name" maxlength="64" required></label>
+<h3>Collection and transfer</h3><div id="collectionFields"></div>
+<h3>Material recovery</h3><div id="recoveryFields"></div>
+<h3>Dust response and electricity</h3><div id="dustFields"></div>
+<div class="water-actions"><button id="wasteSave">Save design</button><button type="button" id="wasteNew">New design</button></div><output id="wasteStatus" role="status"></output></form>
+<section class="chart water-summary"><h2>Design performance</h2><p id="wastePreviewTime"></p><dl id="wastePreview"></dl>
+<div class="water-actions"><button id="wasteLoadA">Test as Design A</button><button id="wasteLoadB">Test as Design B</button></div></section></div>
+<section class="chart"><h2>Saved waste designs</h2><p>Saved in this browser on this device.</p><div id="savedWaste" class="water-actions"></div></section></section>
 <section id="lab" hidden><div id="domainBar" role="group" aria-label="Lab domains"></div>
+<section id="wasteLab" class="water-stack" hidden aria-label="Circular waste and air quality comparison">
+<section class="chart"><h2>Circular waste and air quality comparison</h2><p id="wastePeriod"></p>
+<div class="water-actions"><button id="labWasteBuilder">Design a waste system</button><button id="wasteStress">Test the extreme dust storm</button></div>
+<details><summary>Shared arrivals, dust trigger and fees</summary><form id="wasteTest" class="compute-form"><div id="wasteSharedFields"></div>
+<button>Apply to both designs</button> <output id="wasteTestStatus" role="status"></output></form></details></section>
+<div class="builder-layout" id="wasteCards"></div>
+<details id="wasteTrace" class="chart water-fold"><summary>Collection backlog and dust response over time</summary>
+<label>Show <select id="wasteMetric"><option value="outdoorAlert">Outdoor handling during alerts (t/h)</option><option value="waiting">Waste waiting (t)</option><option value="throughput">Total handling (t/h)</option><option value="power">Processing electricity (MW)</option></select></label>
+<div class="chart-key"><span>Design A</span><span>Design B</span></div><svg id="wastePlot" role="img"></svg><p id="wasteReading"></p></details>
+<details class="chart water-fold"><summary>Mass balance, air quality and costs</summary>
+<p>Both designs receive the same waste stream by mass. The illustrative mix is 45% recyclables, 35% compostables and 20% residuals. Capture rates apply only to the matching stream. All processed material goes to recycling, composting or landfill. The remaining generated material waits at the curb or transfer station. Diversion uses processed tonnes as its denominator.</p>
+<p>Each run starts with empty queues. The scenario’s on-schedule collection percentage scales nominal fleet capacity as a planning proxy. Enclosed capacity takes material first. When ambient PM₁₀ reaches the operating trigger, the selected share of outdoor capacity pauses. The model records tonnes handled outdoors while the trigger is active. Both designs share the scenario’s ambient concentration. The trigger is an illustrative operating choice and the model does not estimate emissions, personal exposure or regulatory compliance.</p>
+<p>Flows use metric tonnes. Totals count each elapsed minute at its ending rate. Operating costs include processing and landfill fees for completed work. Collection, capital and separately billed electricity are excluded. The optional Energy connection applies only the difference in processing power from the reference station under the same inputs. Local waste composition, throughput, fees and power intensity await team data. <a href="https://www.epa.gov/smm/sustainable-materials-management-non-hazardous-materials-and-waste-management-hierarchy">EPA waste management hierarchy</a></p></details>
+<details class="chart water-fold" id="wasteBaseline"><summary>Compare baseline scenarios</summary></details></section>
 <section id="buildingLab" class="water-stack" hidden aria-label="Bioclimatic building comparison">
 <section class="chart"><h2>Bioclimatic building comparison</h2><p id="buildingPeriod"></p><button id="labBuildingBuilder">Design a building system</button>
 <details><summary>Shared comfort target, power limit and price</summary><form id="buildingWeather" class="compute-form"><div id="buildingSharedFields"></div>
@@ -259,6 +284,7 @@ body.capture{background:#fff}
 <table><thead><tr><th scope="col">Domain metric</th><th scope="col" id="overviewCurrent"></th><th scope="col" id="overviewRef"></th></tr></thead><tbody id="overviewRows"></tbody></table></section>
 <section id="energyStudy" class="energy-stack"><section class="chart"><h2>Battery design comparison</h2><p id="energyPeriod"></p><button type="button" id="labOpenBuilder">Design a battery</button></section>
 <div class="designs" id="designs"></div>
+<details class="chart"><summary>Which waste station is included in city load?</summary><label>Waste processing <select id="wasteEnergy"><option value="off">Reference station</option><option value="A">Waste Design A</option><option value="B">Waste Design B</option></select></label><p id="wasteEnergyRead"></p></details>
 <details class="chart"><summary>Which building design supplies the district cooling load?</summary><label>District cooling <select id="buildingEnergy"><option value="off">Scenario baseline</option><option value="A">Building Design A</option><option value="B">Building Design B</option></select></label><p id="buildingEnergyRead"></p></details>
 <details class="chart" id="computeEnergyPanel"><summary>Which data center is included in city load?</summary><label>Campus <select id="computeEnergy"><option value="off">Baseline dry campus</option><option value="A">Compute Design A</option><option value="B">Compute Design B</option></select></label><p id="computeEnergyRead"></p></details>
 <details class="chart" id="purchases"><summary>How do extra grid purchases affect cost and coverage?</summary>
@@ -321,6 +347,12 @@ function baseSample(id,minute){
 }
 function sample(id,minute){
  const frame=baseSample(id,minute);
+ frame.wasteDelta=0;
+ if(wasteEnergy.value!=='off'){
+  const slot=wasteSlots[wasteEnergy.value==='A'?0:1];
+  frame.wasteDelta=wasteRun(slot,id).frames[minute].power-wasteRun(referenceWasteSlot,id).frames[minute].power;
+  frame.load+=frame.wasteDelta;
+ }
  frame.coolingDelta=0;
  if(buildingEnergy.value!=='off'){
   const slot=buildingSlots[buildingEnergy.value==='A'?0:1];
@@ -336,7 +368,7 @@ function sample(id,minute){
  frame.battery=Math.max(0,frame.load-frame.at('solar')-design.gridImportLimit);
  return frame;
 }
-let building=['battery','water-design','mobility-design','compute-design','building-design'].includes(saved.get('view'))?saved.get('view'):null;
+let building=['battery','water-design','mobility-design','compute-design','building-design','waste-design'].includes(saved.get('view'))?saved.get('view'):null;
 const limits=[100000,1000000,100];
 function setRating(select,index,value){
  if(!Array.from(select.options).some(option=>Number(option.value)===value))select.add(new Option(value+[' MW',' MWh','%'][index],value));
@@ -588,9 +620,9 @@ plot.onkeydown=e=>{
  const keys={ArrowLeft:minute-1,ArrowRight:minute+1,ArrowDown:minute-1,ArrowUp:minute+1,Home:0,End:duration,PageUp:minute+5,PageDown:minute-5};
  if(Object.hasOwn(keys,e.key)){e.preventDefault();seek(keys[e.key])}
 };
-function domainReadings({at,compute,load,battery,waterMW,coolingDelta=0}){
+function domainReadings({at,compute,load,battery,waterMW,coolingDelta=0,wasteDelta=0}){
  return [
- ['Energy',[row('Total load',load,'MW',1),row('Municipal load',at('city')+coolingDelta,'MW',1),row('Solar output',at('solar'),'MW',1),row('Battery discharge',battery,'MW',1),row('Grid imports',Math.max(0,load-at('solar')-battery),'MW',1),row('Added water facility',waterMW,'MW',3),row('Campus in city total',load-at('city')-coolingDelta-waterMW,'MW',1)],'Total load adds municipal, compute and any selected water facility loads. Imports are capped at '+design.gridImportLimit+' MW. Battery discharge is the power required to balance the model. Installed battery capacity remains to be sized.'],
+ ['Energy',[row('Total load',load,'MW',1),row('Municipal load',at('city')+coolingDelta+wasteDelta,'MW',1),row('Solar output',at('solar'),'MW',1),row('Battery discharge',battery,'MW',1),row('Grid imports',Math.max(0,load-at('solar')-battery),'MW',1),row('Added water facility',waterMW,'MW',3),row('Campus in city total',load-at('city')-coolingDelta-wasteDelta-waterMW,'MW',1)],'Total load adds municipal, compute and any selected water facility loads. Imports are capped at '+design.gridImportLimit+' MW. Battery discharge is the power required to balance the model. Installed battery capacity remains to be sized.'],
  ['Water',[row('Demand rate',averageDemand*at('water'),'MGD',1),row('Average daily demand',averageDemand,'MGD',1),row('Supply placeholder',design.waterSupply,'MGD',1),row('Distribution loss',at('loss'),'%',1)],'MGD means million gallons per day. Demand is a flow rate. The 18 MGD supply placeholder is 9.3 MGD below average demand. CIRA supply sizing is pending.'],
  ['Mobility',[row('Freight throughput',at('freight'),'trucks/h'),row('Shuttle headway',at('headway'),'min',1),row('C-V2X latency',at('delay'),'ms')],'Freight uses a proposed I-11 logistics corridor. Headway is the interval between neighborhood shuttles. Latency models vehicle-to-infrastructure message delivery.'],
  ['Data / Compute',[row('Facility power',compute,'MW',1),row('Power usage effectiveness',at('pue'),'ratio',2),row('Site cooling WUE',0,'L/kWh',2)],'PUE divides facility power by the fixed '+design.itLoad+' MW IT load. The dry heat-rejection design assumes zero operational cooling-water consumption onsite per IT kWh. Electrical generation and construction water are outside this boundary.'],
@@ -1597,6 +1629,161 @@ if(saved.get('buildingMetric')==='power')byId('buildingMetric').value='power';
 byId('buildingMetric').onchange=update;
 for(const key of ['buildingTrace','buildingBaseline'])byId(key).ontoggle=()=>{if(lab&&domain==='buildings'&&byId(key).open)render()};
 
+const wasteFields=[
+ ['collection','Collection capacity (metric t/h)',22,0,500,'collectionFields'],
+ ['handling','Transfer capacity (metric t/h)',22,0,500,'collectionFields'],
+ ['recycling','Capture of recyclable material (%)',80,0,100,'recoveryFields'],
+ ['compost','Capture of compostable material (%)',80,0,100,'recoveryFields'],
+ ['enclosed','Transfer capacity under enclosure (%)',0,0,100,'dustFields'],
+ ['curtail','Outdoor capacity paused during a dust alert (%)',0,0,100,'dustFields'],
+ ['intensity','Processing electricity (kWh/metric t)',20,0,250,'dustFields']
+];
+const wasteTestFields=[
+ ['arrivals','Waste generated (metric t/h)',20,0,500,'wasteSharedFields'],
+ ['trigger','Ambient PM₁₀ operating trigger (µg/m³)',100,1,1000,'wasteSharedFields'],
+ ['processPrice','Processing cost ($/metric t)',35,0,1000,'wasteSharedFields'],
+ ['disposalPrice','Additional landfill fee ($/metric t)',55,0,1000,'wasteSharedFields']
+];
+const wasteDefault={name:'Open transfer station',...numericInputs(wasteFields)};
+const enclosedDesign={...wasteDefault,name:'Enclosed recovery station',handling:26,enclosed:80,curtail:100,recycling:90,compost:95,intensity:27};
+const wasteTestDefault=numericInputs(wasteTestFields),wasteForm=byId('wasteForm'),wasteTestForm=byId('wasteTest');
+let wasteTest=savedValues('wasteTest',wasteTestFields)||wasteTestDefault;
+fillFields(wasteTestForm,wasteTest);
+wasteTestForm.onsubmit=e=>{
+ e.preventDefault();const next=formValues(wasteTestForm,wasteTestFields);
+ if(next){wasteTest=next;update();byId('wasteTestStatus').textContent='Applied to both designs.'}
+};
+wasteTestForm.oninput=()=>{byId('wasteTestStatus').textContent='Changes pending.'};
+byId('wasteStress').onclick=()=>{selector.value='dust';seek(60)};
+const wasteEnergy=byId('wasteEnergy');
+wasteEnergy.value=['A','B'].includes(saved.get('wasteEnergy'))?saved.get('wasteEnergy'):'off';
+wasteEnergy.onchange=update;
+function simulateWaste(d,id,test){
+ const frames=[];
+ let curb=0,station=0,recycled=0,composted=0,landfill=0,dustHandled=0,alertMinutes=0,electricity=0;
+ const enclosedCapacity=d.handling*d.enclosed/100;
+ const outdoorCapacity=d.handling-enclosedCapacity;
+ for(let m=0;m<=duration;m++){
+  const {at}=baseSample(id,m),pm=at('pm'),alert=pm>=test.trigger;
+  const collection=Math.min(curb*60+test.arrivals,d.collection*at('collection')/100);
+  const available=station*60+collection;
+  const enclosed=Math.min(available,enclosedCapacity);
+  const outdoor=Math.min(available-enclosed,outdoorCapacity*(alert?1-d.curtail/100:1));
+  const throughput=enclosed+outdoor,power=throughput*d.intensity/1000;
+  const outdoorAlert=alert?outdoor:0;
+  if(m){
+   curb=Math.max(0,curb+(test.arrivals-collection)/60);
+   station=Math.max(0,station+(collection-throughput)/60);
+   const tonnes=throughput/60,recovery=tonnes*0.45*d.recycling/100,organics=tonnes*0.35*d.compost/100;
+   recycled+=recovery;composted+=organics;landfill+=tonnes-recovery-organics;
+   dustHandled+=outdoorAlert/60;electricity+=power/60;if(alert)alertMinutes++;
+  }
+  frames.push({pm,power,throughput,outdoorAlert,waiting:curb+station,curb,station});
+ }
+ const processed=recycled+composted+landfill;
+ return {frames,recycled,composted,landfill,processed,curb,station,dustHandled,alertMinutes,electricity,
+  diversion:processed>0?100*(recycled+composted)/processed:null,cost:processed*test.processPrice+landfill*test.disposalPrice};
+}
+function wasteRun(slot,id){
+ if(slot.lastDesign!==slot.design||slot.lastTest!==wasteTest){
+  slot.runs=new Map();slot.lastDesign=slot.design;slot.lastTest=wasteTest;
+ }
+ if(!slot.runs.has(id))slot.runs.set(id,simulateWaste(slot.design,id,wasteTest));
+ return slot.runs.get(id);
+}
+const referenceWasteSlot={design:wasteDefault};
+function wasteMetrics(run,m){
+ return [['Ambient PM₁₀ at '+time(m),fmt(run.frames[m].pm)+' µg/m³'],
+  ['Diversion of processed waste',run.diversion===null?'No waste processed':fmt(run.diversion)+'%'],
+  ['Sent to landfill',fmt(run.landfill)+' t'],['Waiting at 17:00',fmt(run.curb+run.station)+' t'],
+  ['Handled outdoors during dust alerts',fmt(run.dustHandled)+' t'],['Processing and disposal cost',dollars.format(run.cost)]];
+}
+function wasteConditions(id){
+ return scenarios[id].name+' · 14:00–17:00 MST · '+fmt(wasteTest.arrivals)+' metric t/h generated · Dust trigger '+fmt(wasteTest.trigger)+' µg/m³';
+}
+const wastePrefix='belmont.waste.v1.';
+let editingWaste=null;
+function fillWaste(d,key=null){
+ fillFields(wasteForm,d);editingWaste=key;
+ byId('wasteSave').textContent=key?'Save changes':'Save design';byId('wasteStatus').textContent='';
+}
+function listWaste(){
+ const list=byId('savedWaste');list.replaceChildren();
+ try{
+  for(const key of Object.keys(localStorage).filter(k=>k.startsWith(wastePrefix)).sort()){
+   let d;try{d=numericValues(JSON.parse(localStorage.getItem(key)),wasteFields,true)}catch{continue}
+   if(!d)continue;
+   const button=document.createElement('button');button.textContent=d.name;
+   button.onclick=()=>{fillWaste(d,key);update();wasteForm.elements.namedItem('name').focus()};list.append(button);
+  }
+  if(!list.childElementCount)list.textContent='No saved waste designs yet.';
+ }catch{list.textContent='Saved designs are unavailable in this browser.'}
+}
+function openWasteDesigner(d){
+ fillWaste(d);listWaste();building='waste-design';lab=false;update();wasteForm.elements.namedItem('name').focus();
+}
+function openWasteLab(){
+ building=null;lab=true;domain='waste';update();byId('domainBar').querySelector('[value="waste"]').focus();
+}
+function renderWasteBuilder(){
+ const d=formValues(wasteForm,wasteFields,true);
+ byId('wastePreviewTime').textContent=wasteConditions(selector.value);
+ for(const key of ['wasteSave','wasteLoadA','wasteLoadB'])byId(key).disabled=!d;
+ if(d)renderMetricList(byId('wastePreview'),wasteMetrics(simulateWaste(d,selector.value,wasteTest),Number(slider.value)));
+ else byId('wastePreview').textContent='Enter a name and valid specifications to preview this design.';
+}
+wasteForm.oninput=()=>{byId('wasteStatus').textContent='';renderWasteBuilder()};
+wasteForm.onsubmit=e=>{
+ e.preventDefault();const d=formValues(wasteForm,wasteFields,true);if(!d)return;
+ try{
+  const key=editingWaste||wastePrefix+crypto.randomUUID();localStorage.setItem(key,JSON.stringify(d));
+  fillWaste(d,key);listWaste();byId('wasteStatus').textContent='Saved '+d.name;
+ }catch{byId('wasteStatus').textContent='Could not save in this browser. You can still test this design.'}
+};
+byId('wasteNew').onclick=byId('labWasteBuilder').onclick=()=>openWasteDesigner(wasteDefault);
+fillWaste(wasteDefault);if(building==='waste-design')listWaste();
+window.addEventListener('storage',e=>{if(building==='waste-design'&&(!e.key||e.key.startsWith(wastePrefix)))listWaste()});
+const wasteSlots=['A','B'].map(letter=>{
+ const custom=savedValues('waste'+letter,wasteFields,true);
+ const card=document.createElement('article');card.className='chart water-summary';
+ card.innerHTML='<h3></h3><p class="water-outcome"></p><dl></dl><div class="water-actions"><button>Edit design</button><button>Test load in Energy</button></div><details><summary>Material destinations, queues and electricity</summary><dl></dl></details>';
+ const slot={letter,design:custom||(letter==='A'?wasteDefault:enclosedDesign),custom:!!custom,card};
+ const [edit,energy]=card.querySelectorAll('button');
+ edit.setAttribute('aria-label','Edit Waste Design '+letter);edit.onclick=()=>openWasteDesigner(slot.design);
+ energy.setAttribute('aria-label','Test Waste Design '+letter+' in Energy');
+ energy.onclick=()=>{wasteEnergy.value=letter;domain='energy';wasteEnergy.closest('details').open=true;update();wasteEnergy.focus()};
+ byId('wasteCards').append(card);
+ byId('wasteLoad'+letter).onclick=()=>{
+  const d=formValues(wasteForm,wasteFields,true);
+  if(d){slot.design=d;slot.custom=true;openWasteLab()}
+ };
+ return slot;
+});
+
+function renderWasteLab(id,m){
+ byId('wastePeriod').textContent=wasteConditions(id);
+ for(const slot of wasteSlots){
+  const run=wasteRun(slot,id),card=slot.card;
+  card.querySelector('h3').textContent='Design '+slot.letter+' · '+slot.design.name;
+  const backlog=run.curb+run.station,outcome=card.querySelector('p');
+  outcome.textContent=wasteTest.arrivals===0?'No incoming waste':backlog>epsilon?fmt(backlog)+' t still waiting at 17:00':'All generated waste processed by 17:00';
+  outcome.classList.toggle('short',backlog>epsilon);
+  renderMetricList(card.querySelector('dl'),wasteMetrics(run,m));
+  renderMetricList(card.querySelector('details dl'),[['Generated',fmt(wasteTest.arrivals*duration/60)+' t'],
+   ['Sent for recycling',fmt(run.recycled)+' t'],['Sent for composting',fmt(run.composted)+' t'],
+   ['Processed',fmt(run.processed)+' t'],['At the curb at 17:00',fmt(run.curb)+' t'],['At the station at 17:00',fmt(run.station)+' t'],
+   ['Time under dust alert',run.alertMinutes+' min'],['Electricity used',fmt(run.electricity)+' MWh']]);
+ }
+ if(byId('wasteTrace').open){
+  const key=byId('wasteMetric').value,unit={outdoorAlert:'t/h',waiting:'t',throughput:'t/h',power:'MW'}[key];
+  const traces=wasteSlots.map(slot=>wasteRun(slot,id).frames.map(f=>f[key]));
+  const reading=time(m)+' MST · Ambient '+fmt(baseSample(id,m).at('pm'))+' µg/m³ · '+traces.map((v,i)=>'Design '+wasteSlots[i].letter+' '+fmt(v[m])+' '+unit).join(' · ');
+  drawWaterPlot(byId('wastePlot'),traces,m,false,unit,reading);byId('wasteReading').textContent=reading;
+ }
+}
+if([...byId('wasteMetric').options].some(o=>o.value===saved.get('wasteMetric')))byId('wasteMetric').value=saved.get('wasteMetric');
+byId('wasteMetric').onchange=update;
+for(const key of ['wasteTrace','wasteBaseline'])byId(key).ontoggle=()=>{if(lab&&domain==='waste'&&byId(key).open)render()};
 function render(){
  const minute=Number(slider.value),id=selector.value;
  const frame=sample(id,minute),{end,at,load,battery}=frame;
@@ -1605,6 +1792,8 @@ function render(){
  document.querySelector('nav').hidden=building;byId('note').hidden=building;
  byId('mobilityBuilder').hidden=building!=='mobility-design';
  if(building==='mobility-design')renderMobilityBuilder();
+ byId('wasteBuilder').hidden=building!=='waste-design';
+ if(building==='waste-design')renderWasteBuilder();
  byId('buildingBuilder').hidden=building!=='building-design';
  if(building==='building-design')renderBuildingBuilder();
  byId('computeBuilder').hidden=building!=='compute-design';
@@ -1613,28 +1802,31 @@ function render(){
  if(building==='water-design')renderWaterBuilder();
 
  byId('opsTab').setAttribute('aria-pressed',String(!lab&&!building));byId('labTab').setAttribute('aria-pressed',String(lab));
- document.querySelector('h1').textContent=building==='building-design'?'Bioclimatic Building Design':building==='compute-design'?'Data Center Design':building==='mobility-design'?'Mobility System Design':building==='water-design'?'Water System Design':building==='battery'?'Battery Design':lab?'Scenario Lab':'City Operations';
+ document.querySelector('h1').textContent=building==='waste-design'?'Waste System Design':building==='building-design'?'Bioclimatic Building Design':building==='compute-design'?'Data Center Design':building==='mobility-design'?'Mobility System Design':building==='water-design'?'Water System Design':building==='battery'?'Battery Design':lab?'Scenario Lab':'City Operations';
  document.title='Belmont | '+document.querySelector('h1').textContent;
  byId('testLoad').hidden=lab;
  byId('energyStudy').hidden=domain!=='energy';byId('domainStudy').hidden=['energy','overview'].includes(domain);
  const baseline=byId('waterBaseline'),reference=byId('referenceControl'),study=byId('domainStudy');
- const referenceFold={water:baseline,mobility:byId('mobilityBaseline'),compute:byId('computeBaseline'),buildings:byId('buildingBaseline')}[domain];
+ const referenceFold={water:baseline,mobility:byId('mobilityBaseline'),compute:byId('computeBaseline'),buildings:byId('buildingBaseline'),waste:byId('wasteBaseline')}[domain];
  if(referenceFold&&study.parentElement!==referenceFold)referenceFold.append(reference,study);
  if(!referenceFold&&study.parentElement!==byId('lab')){baseline.after(reference);byId('energyStudy').after(study)}
  byId('mobilityLab').hidden=domain!=='mobility';
+ byId('wasteLab').hidden=domain!=='waste';
  byId('buildingLab').hidden=domain!=='buildings';
  byId('computeLab').hidden=domain!=='compute';
  baseline.hidden=domain!=='water';byId('overview').hidden=domain!=='overview';reference.hidden=domain==='energy';
  byId('waterExperiment').hidden=domain!=='water';byId('waterLab').hidden=domain!=='water';
  for(const button of byId('domainBar').children)button.setAttribute('aria-pressed',button.value===domain);
  if(lab && domain==='energy'){
+  byId('wasteEnergyRead').textContent=wasteEnergy.value==='off'?'Both battery tests use the municipal baseline.':
+   'Waste Design '+wasteEnergy.value+' changes municipal load by '+fmt(frame.wasteDelta)+' MW relative to the reference station at '+time(minute)+' MST.';
   byId('buildingEnergyRead').textContent=buildingEnergy.value==='off'?'Both battery tests use the scenario’s baseline district cooling.':
    'Building Design '+buildingEnergy.value+' replaces '+fmt(at('cooling'))+' MW of baseline district cooling with '+fmt(at('cooling')+frame.coolingDelta)+' MW at '+time(minute)+' MST in both battery tests.';
   const campus=linkedCompute(computeEnergy,id);
   byId('computeEnergyRead').textContent=campus?'Compute Design '+computeEnergy.value+' replaces the baseline campus with '+fmt(campus.frames[minute].power)+' MW at '+time(minute)+' MST. Both batteries see the revised city load.':'Both batteries include the baseline dry campus. Select a design to replace its load in the city forecast.';
   const selected=waterSlots[waterEnergy.selectedIndex-1];
   const importSetting=extraImport.value==='0'?'off':extraImport.value==='full'?'full coverage':extraImport.value+' MW limit';
-  byId('energyPeriod').textContent=scenarios[id].name+' · Results for 14:00–17:00 MST · Extra imports '+importSetting+(campus?' · Compute Design '+computeEnergy.value:'')+(selected?' · Water Design '+selected.slot+' connected':'')+(buildingEnergy.value==='off'?'':' · Building Design '+buildingEnergy.value);
+  byId('energyPeriod').textContent=scenarios[id].name+' · Results for 14:00–17:00 MST · Extra imports '+importSetting+(campus?' · Compute Design '+computeEnergy.value:'')+(selected?' · Water Design '+selected.slot+' connected':'')+(buildingEnergy.value==='off'?'':' · Building Design '+buildingEnergy.value)+(wasteEnergy.value==='off'?'':' · Waste Design '+wasteEnergy.value);
   if(selected){
    const run=waterRun(selected,id),f=run.frames[minute];
    byId('waterEnergyRead').textContent='Design '+selected.slot+' · '+selected.design.name+' adds '+fmt(f.waterMW)+' MW at '+time(minute)+' MST ('+fmt(f.pumpMW)+' MW pumping and '+fmt(f.treatmentMW)+' MW treatment). Three-hour electricity: '+fmt(run.electricity)+' MWh.';
@@ -1652,6 +1844,7 @@ function render(){
  if(lab && !byId('domainStudy').hidden)renderStudy(id,minute,bands);
  if(lab && domain==='water'){renderConservation(averageDemand*at('water'));renderWaterLab(id,minute)}
  if(lab && domain==='mobility')renderMobilityLab(id,minute);
+ if(lab && domain==='waste')renderWasteLab(id,minute);
  if(lab && domain==='buildings')renderBuildingLab(id,minute);
  if(lab && domain==='compute')renderComputeLab(id,minute);
  if(lab && domain==='water'){
@@ -1678,6 +1871,12 @@ function render(){
     section.querySelector('button').onclick=openMobilityLab;section.querySelectorAll('button')[1].onclick=()=>openMobilityDesigner(mobilitySlots[0].design);
     article.append(section);
    }
+   if(name==='Circular waste / Air quality'){
+    const labels=article.querySelectorAll('dt');labels[1].textContent='Baseline waste diversion';labels[2].textContent='Baseline collection on schedule';
+    const section=document.createElement('section');section.className='water-summary';
+    section.innerHTML='<h3>Modeled station · Design A</h3><p></p><dl id="wasteOps"></dl><div class="water-actions"><button>Compare waste designs</button><button>Design a waste system</button></div>';
+    const [test,edit]=section.querySelectorAll('button');test.onclick=openWasteLab;edit.onclick=()=>openWasteDesigner(wasteSlots[0].design);article.append(section);
+   }
    if(name==='Bioclimatic buildings'){
     const labels=article.querySelectorAll('dt');labels[1].textContent='Baseline indoor temperature';labels[2].textContent='Baseline district cooling';
     const section=document.createElement('section');section.className='water-summary';
@@ -1695,6 +1894,10 @@ function render(){
  }
  bands.forEach(([,rows],i)=>rows.forEach(([,value,unit],j)=>{grid.children[i].querySelectorAll('dd')[j].innerHTML=value+' <small>'+unit+'</small>'}));
  if(!lab&&!building){
+  const wasteSlot=wasteSlots[0],wf=wasteRun(wasteSlot,id).frames[minute],wasteOps=byId('wasteOps');
+  wasteOps.previousElementSibling.textContent=wasteSlot.design.name;
+  renderMetricList(wasteOps,[['Transfer throughput',fmt(wf.throughput)+' t/h'],['Curb and station queues',fmt(wf.waiting)+' t'],
+   ['Outdoor handling during dust alert',fmt(wf.outdoorAlert)+' t/h']]);
   const buildingSlot=buildingSlots[0],bf=buildingRun(buildingSlot,id).frames[minute],buildingOps=byId('buildingOps');
   buildingOps.previousElementSibling.textContent=buildingSlot.design.name;
   renderMetricList(buildingOps,[['Occupied indoor temperature',bf.indoor.toFixed(1)+' °F'],['District cooling electricity',fmt(bf.power)+' MW']]);
@@ -1726,6 +1929,10 @@ function render(){
  for(const d of designs)if(d.custom)hash+='&'+d.name+'design='+encodeURIComponent(JSON.stringify(d.custom));
  for(const slot of waterSlots)if(slot.custom)hash+='&water'+slot.slot+'='+encodeURIComponent(JSON.stringify(slot.design));
  for(const slot of mobilitySlots)if(slot.custom)hash+='&mobility'+slot.letter+'='+encodeURIComponent(JSON.stringify(slot.design));
+ for(const slot of wasteSlots)if(slot.custom)hash+='&waste'+slot.letter+'='+encodeURIComponent(JSON.stringify(slot.design));
+ if(Object.keys(wasteTestDefault).some(k=>wasteTest[k]!==wasteTestDefault[k]))hash+='&wasteTest='+encodeURIComponent(JSON.stringify(wasteTest));
+ if(byId('wasteMetric').value!=='outdoorAlert')hash+='&wasteMetric='+byId('wasteMetric').value;
+ if(wasteEnergy.value!=='off')hash+='&wasteEnergy='+wasteEnergy.value;
  for(const slot of buildingSlots)if(slot.custom)hash+='&building'+slot.letter+'='+encodeURIComponent(JSON.stringify(slot.design));
  if(Object.keys(comfortDefault).some(k=>comfort[k]!==comfortDefault[k]))hash+='&comfort='+encodeURIComponent(JSON.stringify(comfort));
  if(byId('buildingMetric').value==='power')hash+='&buildingMetric=power';
@@ -1746,7 +1953,7 @@ for(const id of ['energyShortfall','energySizing','energySupply']){
 }
 byId('testLoad').onclick=()=>{domain='energy';lab=true;update();byId('labTab').focus()};
 byId('opsTab').onclick=()=>{building=false;lab=false;update()};
-byId('labTab').onclick=()=>{if(!lab)domain=building==='building-design'?'buildings':building==='compute-design'?'compute':building==='mobility-design'?'mobility':building==='water-design'?'water':building==='battery'?'energy':'overview';building=false;lab=true;update()};
+byId('labTab').onclick=()=>{if(!lab)domain=building==='waste-design'?'waste':building==='building-design'?'buildings':building==='compute-design'?'compute':building==='mobility-design'?'mobility':building==='water-design'?'water':building==='battery'?'energy':'overview';building=false;lab=true;update()};
 byId('share').onclick=async()=>{stop();try{await navigator.clipboard.writeText(location.href);byId('copied').textContent=' Link copied'}catch{byId('copied').textContent=' Copy the address from your browser'}};
 // Scale the drawing surface to its layout width on high-density screens.
 function surface(canvas){
