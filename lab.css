@@ -1,0 +1,237 @@
+@layer dashboardBase {
+#workspaceGrid,#labInstruments,#labObservations,#labWindow,#sceneHost{display:contents}
+#labWindow>.scene-caption,#labCompact,.lab-wordmark,#mobileDomain{display:none}
+.city-inspect #cityScene{visibility:visible}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.lab-primary{font-variant-numeric:tabular-nums;margin:9px 0 12px}
+.lab-primary>span{display:block;font-size:.86rem;color:#515858;margin-bottom:2px}
+.lab-primary>strong{font:600 1.9rem/1.1 "Segoe UI",Arial,sans-serif;letter-spacing:-.035em}
+.lab-primary>small{font:600 .86rem Consolas,monospace;color:#37584b;margin-left:6px}
+@media screen{
+ body.scenario-lab:not(.capture){
+  background-color:#172b38;color:#fff2dc;
+  background-image:linear-gradient(90deg,#7dabac10 1px,transparent 1px),linear-gradient(#7dabac10 1px,transparent 1px),radial-gradient(ellipse at 2% 0%,#985c414d,transparent 49%),linear-gradient(135deg,#243644,#1b3541 55%,#23303b);
+  background-size:28px 28px,28px 28px,100% 100%,100% 100%;min-height:100vh;
+ }
+ .scenario-lab #horizon{visibility:hidden}
+ .scenario-lab:not(.capture) main{max-width:none;min-width:0;width:100%;padding:0 var(--gutter) 30px}
+ .scenario-lab #tabs{align-items:stretch;gap:7px;margin:0;padding:0 var(--gutter);margin-inline:calc(-1 * var(--gutter));background:#132531f2;border-bottom:1px solid #619c9b66;color:#f9f9ef}
+ .scenario-lab .lab-wordmark{margin-right:15px}
+ body.scenario-lab:not(.capture) #tabs button{margin:0;background:transparent;color:#e4eee5;border:0;border-bottom:3px solid transparent;border-radius:0;min-height:47px;font-size:14px;padding:8px 11px 5px;backdrop-filter:none}
+ body.scenario-lab #tabs button[aria-pressed=true]{border-bottom-color:#e2b07c;color:#fff;font-weight:650}
+ .scenario-lab:not(.capture) main>header{display:flex;align-items:center;justify-content:space-between;padding:15px 0 10px}
+ .scenario-lab:not(.capture) main>header .mast,.scenario-lab:not(.capture) main>header>p{display:none}
+ .scenario-lab main>header h1{color:#fff2dc;font:normal clamp(32px,3vw,49px)/1.05 Georgia,serif;letter-spacing:-.04em;margin:0;text-shadow:none}
+ .scenario-lab #domainBar{display:flex;gap:4px;flex-wrap:wrap;margin:0 0 12px}
+ .scenario-lab #domainBar button{border:1px solid transparent;border-radius:6px;background:transparent;color:#d9e7e4;padding:5px 10px;font-size:14px;font-weight:600}
+ .scenario-lab #domainBar button:hover{background:#324b57}
+ .scenario-lab #domainBar button[aria-pressed=true]{background:#cbe8df;color:#133c3c;border-color:#9ad4c8}
+ .scenario-lab #labWindow{position:relative;display:block;border-radius:10px;overflow:hidden;background:#263e49;border:1px solid #71858a}
+ .scenario-lab #sceneHost{display:block;width:100%;position:relative;aspect-ratio:3.75/1;min-height:164px;background:#8b9c91}
+ .scenario-lab #cityScene{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+ .scenario-lab #labWindow>.scene-caption{position:absolute;inset:12px auto auto 14px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+ .scene-caption>span,.scene-caption>strong,.scenario-lab #labCompact{padding:6px 10px;font:600 13px/1.25 "Segoe UI",Arial,sans-serif;border-radius:6px;border:1px solid #ffffff75;color:#fff;background:#173b32eb;backdrop-filter:blur(6px)}
+ .scene-caption>strong.alert{background:#63401aee;color:#fff3d5}
+ .scenario-lab #labCompact{display:block;position:absolute;right:13px;top:12px;background:#fcfcf0ed;color:#173b32;border-color:#758b80}
+ .scenario-lab #labCompact[aria-expanded=false]{background:#224d42;color:white}
+ .scenario-lab #labWindow.compact{display:flex;align-items:center;gap:18px;padding:0 14px 0 0;background:#25404e;border-color:#678386}
+ .scenario-lab #labWindow.compact #sceneHost{width:clamp(150px,21vw,270px);min-height:0;aspect-ratio:3.75/1;flex:none}
+ .scenario-lab #labWindow.compact .scene-caption,.scenario-lab #labWindow.compact #labCompact{position:static}
+ .scenario-lab #labWindow.compact #labCompact{margin-left:auto}
+ .scenario-lab #labTransport{position:sticky;top:0;z-index:3;display:grid;grid-template-columns:auto auto auto minmax(80px,1fr);align-items:center;gap:clamp(10px,1.5vw,24px);margin:0;padding:9px 17px;border-radius:8px;color:#fffdf2;border:1px solid #57727a;background:#152f3bf7;box-shadow:0 4px 12px #163c341c;backdrop-filter:blur(14px)}
+ #labTransport .scenario-controls{min-width:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+ #labTransport .scenario-controls>label{font-size:13px;color:#edf1e6}
+ #labTransport :is(select,button){min-height:36px;border-radius:6px}
+ #labTransport #play{min-width:68px;font-weight:650}
+ #labTransport #clock{font:600 17px Consolas,monospace;white-space:nowrap;color:white}
+ .lab-timeline{min-width:0}.lab-timeline input{display:block;width:100%;margin:0;height:22px;accent-color:#e8bc85}
+ .lab-timeline>div{display:flex;justify-content:space-between;font:12px Consolas,monospace;color:#dfebe2}
+ body.scenario-lab:not(.capture) #note{margin:9px 0 10px;min-height:0;padding:2px 0;background:transparent;border:0;color:#d0dedc;box-shadow:none;backdrop-filter:none;font-size:14px}
+ body.scenario-lab:not(.capture) #lab :is(.chart,.designs article,#overview,#referenceControl,#waterExperiment){background:#fff7e8;color:#233744;border:1px solid #c9ad8c;border-radius:10px;box-shadow:0 2px 8px #163c340a}
+ body.scenario-lab:not(.capture) #lab .chart .chart{box-shadow:none}
+ .scenario-lab #lab :is(.builder-layout,.designs,.water-stack,#energyStudy){gap:12px}
+ .scenario-lab #lab :is(.builder-layout,.designs,.water-stack,#energyStudy)>*{min-width:0}
+ .scenario-lab #lab h2{letter-spacing:-.025em}
+ .scenario-lab #lab :is(.water-summary,.designs article){border-top:4px solid #247f7a!important}
+ .scenario-lab #lab :is(.water-summary,.designs article):nth-child(2){border-top-color:#ba6338!important}
+ .scenario-lab #lab dl>div{border-top-color:#cdd5c9;gap:12px}
+ .scenario-lab #lab dd,.scenario-lab #lab td{font-variant-numeric:tabular-nums}
+ .scenario-lab #lab dd{white-space:normal;text-align:right}
+ .scenario-lab #lab .city-apply{color:#fff;background:#175c5d}
+ .scenario-lab :is(button,select):focus-visible,#labTransport input:focus-visible{outline:3px solid #d98b33;outline-offset:2px}
+ @media(max-width:840px){
+  .scenario-lab #domainBar{display:none}
+  .scenario-lab #mobileDomain{display:flex;gap:7px;color:#dae4dd;font-size:13px}
+  #mobileDomain select{max-width:46vw;font-size:14px}
+  #labTransport .scenario-controls>label:first-child{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .scenario-lab #labTransport{grid-template-columns:minmax(112px,1fr) auto auto;gap:4px 10px;padding:7px 12px}
+  .lab-timeline{grid-column:1/-1}
+ }
+ @media(max-width:580px){
+  .scenario-lab #labWindow.compact{gap:7px;padding-right:7px}
+  .scenario-lab #labWindow.compact #sceneHost{width:75px;aspect-ratio:1.4}
+  .scenario-lab #labWindow.compact .scene-caption{gap:2px;display:grid}
+  .scenario-lab #labWindow.compact .scene-caption>*{font-size:11px;padding:2px 5px}
+  .scenario-lab:not(.capture) main>header{align-items:end;flex-wrap:wrap}
+  .scenario-lab #mobileDomain{display:grid;gap:2px}
+  .scenario-lab .lab-wordmark{font-size:20px;margin-right:4px}
+  .scenario-lab #labWindow:not(.compact)>.scene-caption{inset:9px auto auto 9px;display:grid;justify-items:start}
+  .scenario-lab #labCompact{top:9px;right:9px}
+  #labTransport select{max-width:100%;font-size:14px}
+  #labTransport #clock{font-size:15px}
+  #labTransport #play{min-width:52px}
+  .scenario-lab .chart>svg{max-width:100%}
+ }
+}
+.capture #labWindow,.capture #mobileDomain,.capture #domainBar{display:none!important}
+@media print{#labWindow,#labTransport,#domainBar,#mobileDomain,.lab-wordmark{display:none!important}}
+
+@media screen and (min-width:850px){
+ .scenario-lab:not(.capture) :is(.water-stack,#energyStudy)>section.chart:first-child{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 18px}
+ .scenario-lab :is(.water-stack,#energyStudy)>section.chart:first-child>h2{grid-column:1;margin:0!important}
+ .scenario-lab :is(.water-stack,#energyStudy)>section.chart:first-child>p{grid-column:1;margin:4px 0}
+ .scenario-lab :is(.water-stack,#energyStudy)>section.chart:first-child>:is(button,.water-actions){grid-column:2;grid-row:1 / span 2;margin:0;justify-self:end}
+ .scenario-lab :is(.water-stack,#energyStudy)>section.chart:first-child>details{grid-column:1/-1;margin-top:5px}
+}
+@media screen{
+ body.scenario-lab:not(.capture) #designs .lab-primary{background:none;border:0;padding:0}
+ .scenario-lab #lab :is(summary,button,input,select){scroll-margin-top:100px}
+ .scenario-lab #lab .water-outcome,.scenario-lab #designs .energy-outcome{font:600 1rem/1.4 "Segoe UI",Arial,sans-serif;color:#315b4c;margin:6px 0 12px}
+ .scenario-lab #lab :is(.water-outcome,.energy-outcome).short{color:#77371a}
+}
+@media screen and (max-width:580px){
+ .scenario-lab:not(.capture) main>header{align-items:center;gap:10px}
+ .scenario-lab main>header h1{font-size:clamp(24px,6.7vw,33px);white-space:nowrap}
+ #mobileDomain select{max-width:44vw}
+ .scenario-lab #lab :is(summary,button,input,select){scroll-margin-top:135px}
+}
+
+
+:root{--gutter:clamp(12px,2.6vw,56px);--aqua:#79e1d4;--copper:#ffad7a}
+@media screen{
+ body:not(.capture) #tabs .lab-wordmark{display:inline-flex;align-items:center;gap:.42em;flex:none;padding:6px 4px;color:#fff0d7;text-decoration:none;font:600 clamp(20px,1.6vw,26px)/1.1 Georgia,serif;letter-spacing:-.04em}
+ #belmontHome::before{content:"";width:.5em;height:.5em;transform:rotate(45deg);border:2px solid #ffb17e;border-radius:1px;box-shadow:inset 0 0 0 2px #203744;background:#80d5c7}
+ body:not(.capture) #belmontHome:hover{color:white;text-decoration:underline;text-underline-offset:4px}
+ #belmontHome:focus-visible,#labTrend>summary:focus-visible{outline:3px solid var(--copper);outline-offset:-2px;border-radius:5px}
+ body:not(.scenario-lab):not(.capture) #tabs{align-items:center;gap:6px 9px;padding:5px 10px;border-radius:9px;background:#132b38ef;border:1px solid #9ea59985;backdrop-filter:blur(8px)}
+ body:not(.scenario-lab):not(.capture) #tabs button{color:#e6f1ea;background:transparent;border:1px solid transparent}
+ body:not(.scenario-lab):not(.capture) #tabs button[aria-pressed=true]{color:#172f39;background:#c6e5db;border-color:#8ad4c1}
+ body:not(.scenario-lab):not(.capture) #tabs #viewCity{border:1px solid #88aca9}
+ .scenario-lab:not(.capture) main>header{background:transparent;border:0}
+ .scenario-lab:not(.capture) main>header::after{content:none}
+ .scenario-lab #lab,.scenario-lab #labInstruments,.scenario-lab #labTrend{min-width:0}
+ .scenario-lab:not(.capture) #labObservations{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:12px;align-items:stretch;margin-bottom:12px}
+ .scenario-lab:not(.capture) #labWindow:not(.compact){width:100%;min-width:0;min-height:clamp(170px,17vw,240px)}
+ .scenario-lab:not(.capture) #labWindow:not(.compact) #sceneHost{position:absolute;inset:0;width:100%;height:100%;min-height:0;aspect-ratio:auto}
+ .scenario-lab #labWindow.compact{align-self:start;min-width:0}
+ .scenario-lab #labWindow.compact #sceneHost{width:clamp(66px,12vw,125px)}
+ .scenario-lab #labWindow.compact .scene-caption{gap:4px;min-width:0}
+ .scenario-lab #labWindow.compact #labCompact{flex:none}
+ .scenario-lab #labCompact{font-size:12px}
+ .scenario-lab #labTrend.chart{align-self:stretch;margin:0;padding:13px clamp(12px,1.25vw,20px) 6px;border:1px solid #617e86;border-top:2px solid #6daeab;border-radius:10px;background:linear-gradient(120deg,#193643,#192d3b 80%);color:#f6f2df;overflow:visible;box-shadow:none}
+ #labTrend>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#fff3de;font:600 clamp(15px,1.13vw,20px)/1.25 "Segoe UI",Arial,sans-serif;cursor:pointer;list-style:none}
+ #labTrend>summary::-webkit-details-marker{display:none}
+ #labTrend .trend-toggle{display:grid;place-content:center;flex:none;width:21px;height:21px;border:1px solid #668a90;border-radius:50%;color:#b5eee5;font:16px/1 Consolas,monospace}
+ #labTrend .trend-toggle::after{content:"+"}
+ #labTrend[open] .trend-toggle::after{content:"−"}
+ #labTrend .trend-legend{display:flex;flex-wrap:wrap;gap:4px 18px;margin:8px 0 0;color:#dfebe7;font:600 13px/1.35 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+ #labTrend .trend-legend span::before{content:"";display:inline-block;vertical-align:middle;width:19px;margin-right:6px;border-top:3px solid var(--aqua)}
+ #labTrend #labTraceB::before{border-color:var(--copper);border-top-style:dashed}
+ #labTrend #labTrendPlot{display:block;width:100%;max-width:100%;height:clamp(132px,17vh,192px);min-height:0;background:transparent;border:0}
+ #labTrend svg text{font:12px Consolas,monospace;fill:#dce9e8}
+ #labTrend .trace-0{stroke:var(--aqua)}#labTrend .trace-1{stroke:var(--copper)}
+ #labTrend .dot-0{fill:var(--aqua)}#labTrend .dot-1{fill:var(--copper);stroke:#1b3340}
+ #labTrend .gridline{stroke:#68848b80}#labTrend .cursor{stroke:#f7d59a;stroke-width:1.5}
+ .scenario-lab #labObservations:has(.compact) #labTrendPlot{height:96px}
+ .scenario-lab #labTrend:not([open]){align-self:start;padding-bottom:13px}
+ .scenario-lab #basis{color:#d9e9e4}
+ .scenario-lab #lab :is(th,td){font-variant-numeric:tabular-nums}
+ .scenario-lab #lab .chart{scrollbar-color:#839c96 #f8efdf}
+ .scenario-lab #lab .lab-primary>small{color:#3f5a64}
+ .live-city:not(.capture) main{min-width:0;max-width:none;padding-inline:var(--gutter)}
+ .live-city #grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .live-city #grid article,.live-city #grid dl,.live-city #grid dt,.live-city #grid dd{min-width:0;overflow-wrap:break-word}
+ #cityWhen{min-width:0}
+}
+@media screen and (min-width:1650px),screen and (min-width:1140px) and (max-height:590px){
+ .scenario-lab:not(.capture) #workspaceGrid{display:grid;grid-template-columns:minmax(0,.89fr) minmax(0,1.65fr);gap:clamp(15px,1.5vw,34px);align-items:start}
+ .scenario-lab:not(.capture) #labInstruments{display:block}
+ .scenario-lab:not(.capture) #labObservations{grid-template-columns:minmax(0,1fr)}
+ .scenario-lab:not(.capture) #lab :is(.water-stack,#energyStudy){margin-top:0}
+ .scenario-lab:not(.capture) #labWindow:not(.compact){aspect-ratio:3.35;min-height:0}
+ .scenario-lab #labTransport{grid-template-columns:minmax(0,1fr) auto auto;gap:6px 12px;position:static}
+ .scenario-lab .lab-timeline{grid-column:1/-1}
+ .scenario-lab #labTransport .scenario-controls>label:first-child{display:none}
+}
+@media screen and (min-width:2400px){
+ .scenario-lab:not(.capture) #lab :is(.water-stack,#energyStudy){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+ .scenario-lab:not(.capture) #lab :is(.water-stack,#energyStudy)>:is(:first-child,.designs,.builder-layout){grid-column:1/-1}
+ .live-city #grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+}
+@media screen and (min-width:651px) and (max-width:1000px){.live-city #grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media screen and (max-width:759px){
+ .scenario-lab:not(.capture) #labObservations{grid-template-columns:minmax(0,1fr);gap:7px;margin-bottom:7px}
+ .scenario-lab:not(.capture) #labWindow:not(.compact){aspect-ratio:2.6;min-height:122px;max-height:225px}
+ .scenario-lab #labTrend:not([open]){padding-block:9px}
+ .scenario-lab #labWindow.compact #sceneHost{width:74px}
+}
+@media screen and (max-width:650px),screen and (max-aspect-ratio:1/1){
+ body.live-city:not(.capture){background:linear-gradient(135deg,#243c47,#172e3b);min-height:100vh}
+ .live-city:not(.capture) main{padding-top:10px}
+ .live-city:not(.capture) #tabs{margin-top:0}
+ .live-city:not(.capture) #cityConsole{width:100%;background:#17353c;border-color:#65847f}
+ .live-city:not(.city-inspect):not(.capture) #labWindow{display:block;position:relative;overflow:hidden;width:100%;margin-top:12px;border:1px solid #819995;border-radius:10px;background:#344d53}
+ .live-city:not(.city-inspect):not(.capture) #sceneHost{display:block;position:relative;width:100%;aspect-ratio:2.32}
+ .live-city:not(.city-inspect):not(.capture) #cityScene{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+ .live-city:not(.capture) #grid{margin-top:12px}
+ .live-city #basis{color:#dfebe8}
+}
+@media screen and (max-width:650px){.live-city #grid{grid-template-columns:minmax(0,1fr)}}
+@media screen and (max-width:500px){
+ .scenario-lab #labTransport .scenario-controls{display:contents}
+ #labTransport #scenario{grid-column:1;grid-row:1;min-width:0}
+ #labTransport #play{grid-column:2;grid-row:1}
+ #labTransport #clock{grid-column:3;grid-row:1}
+ #labTransport #upperHeatLabel{grid-column:1/-1;grid-row:2;flex-wrap:nowrap;gap:6px}
+ #labTransport #upperHeat{flex:none}
+ body.scenario-lab:not(.capture) #tabs{gap:4px;align-items:center}
+ body.scenario-lab:not(.capture) #tabs .lab-wordmark{font-size:20px;margin-right:2px}
+ body.scenario-lab:not(.capture) #tabs button{font-size:13px;padding-inline:6px}
+ .scenario-lab #lab .chart label,.scenario-lab #lab #referenceControl{flex-wrap:wrap}
+ .scenario-lab #lab :is(select,input,button){min-width:0;max-width:100%}
+ .scenario-lab #lab .water-actions{flex-wrap:wrap}
+ .scenario-lab #lab :is(.chart,#overview){overflow-x:auto}
+}
+@media screen and (max-height:460px){
+ .scenario-lab #labTransport{position:static}
+ .live-city:not(.capture) #grid{margin-top:14px}
+}
+@media screen and (max-width:365px){
+ body:not(.capture) #tabs .lab-wordmark{font-size:18px;gap:.3em;margin:0}
+ body.scenario-lab:not(.capture) #tabs button{font-size:13px;padding-inline:5px}
+ .scenario-lab #labWindow.compact{gap:4px}
+ .scenario-lab #labWindow.compact #sceneHost{width:44px}
+ .scenario-lab #labWindow.compact :is(.scene-caption>*,#labCompact){padding-inline:4px}
+ .scenario-lab:not(.capture) #labTransport{padding-inline:8px;gap:4px;grid-template-columns:minmax(0,1fr) auto auto}
+ #labTransport .scenario-controls{gap:3px}
+ .live-city #jumpForm input{min-width:0;width:100%}
+ .live-city #grid dl>div,.scenario-lab #lab .water-summary dl>div{display:grid;grid-template-columns:minmax(0,1fr);gap:2px}
+ .live-city #grid dl dd,.scenario-lab #lab .water-summary dd{margin:0;text-align:left}
+}
+@media screen and (max-width:310px){
+ .scenario-lab #mobileDomain select{max-width:100%}
+ .scenario-lab:not(.capture) #labTransport .scenario-controls{grid-column:1/-1}
+ .scenario-lab:not(.capture) #labTransport{grid-template-columns:1fr auto}
+ #labTransport #scenario{grid-column:1/-1}
+ #labTransport #play{grid-column:1;grid-row:2;justify-self:start}
+ #labTransport #clock{grid-column:2;grid-row:2}
+ #labTransport #upperHeatLabel{grid-row:3}
+ .lab-timeline>div span:not(:first-child):not(:last-child){visibility:hidden}
+ .scenario-lab #labWindow:not(.compact)>.scene-caption{inset:auto auto 7px 7px}
+ .scenario-lab #lab .builder-layout{grid-template-columns:minmax(0,1fr)}
+ .scenario-lab #lab .water-actions{flex-wrap:wrap}
+}
+.capture #labTrend{display:none!important}
+@media print{#labTrend{display:none!important}}
+
+}

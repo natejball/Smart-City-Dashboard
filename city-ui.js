@@ -70,7 +70,7 @@ function cityReadings(f){
  ];
 }
 function sendCityState(){
- if(!cityReady||!cityCurrent)return;
+ if(!isCity||!cityReady||!cityCurrent)return;
  const {c,d}=cityCurrent.frame;
  const stamp=cityCurrent.day*1440+cityCurrent.minute;
  const seek=lastSceneTime!==null&&(stamp<lastSceneTime||stamp-lastSceneTime>10);
@@ -104,23 +104,29 @@ function inspectCity(show){
  const focused=document.activeElement;
  document.body.classList.toggle('city-inspect',show);document.querySelector('main').inert=show;
  byId('cityViewActions').hidden=!show;
- if(show){byId('backToCity').focus({preventScroll:true});}
+ if(show){
+  cityWide=matchMedia('(max-aspect-ratio: 1/1)').matches;
+  byId('fitCity').setAttribute('aria-pressed',String(cityWide));sendCityState();
+  byId('backToCity').focus({preventScroll:true});
+ }
  else{cityWide=false;byId('fitCity').setAttribute('aria-pressed','false');if(focused?.closest('#cityViewActions')&&isCity)byId('viewCity').focus({preventScroll:true});sendCityState();}
 }
 function setCityMode(on){
- if(isCity===on)return;
- isCity=on;lastCityMinute=null;
+ const changed=isCity!==on;
+ isCity=on;if(changed){lastCityMinute=null;lastSceneTime=null;lastLabState='';}
  document.body.classList.toggle('live-city',on);
  byId('cityConsole').hidden=byId('viewCity').hidden=!on;
  if(!on&&document.body.classList.contains('city-inspect'))inspectCity(false);
- if(on&&!cityScene){
+ if((on||lab)&&!cityScene){
   cityScene=document.createElement('iframe');cityScene.id='cityScene';cityScene.title='Southern bridge overlook';cityScene.tabIndex=-1;cityScene.setAttribute('aria-hidden','true');
-  document.body.prepend(cityScene);
+  byId('sceneHost').append(cityScene);
   // The offline edition fills srcdoc with the same versioned animation.
-  cityScene.src='overlook-v0.14.html?background';
+  cityScene.src='overlook-v0.14.html?background&v=1.1.0';
  }
- if(cityScene)cityScene.hidden=!on;
- if(!on)sendCityState();
+ const visible=on||lab;
+ if(cityScene){if(!visible&&!cityScene.hidden&&cityReady)postScene({playing:false});cityScene.hidden=!visible;}
+ if(!lab)lastLabState='';
+
 }
 function slotDesign(key,i){
  const slot=citySlots[key][i];
@@ -157,9 +163,9 @@ function bootCity(){
  window.addEventListener('message',e=>{
   if(!cityScene||e.source!==cityScene.contentWindow||e.data?.type!=='belmont:overlook-ready')return;
   if(e.origin!==location.origin&&!(location.protocol==='file:'&&['null','file://'].includes(e.origin)))return;
-  cityReady=true;sendCityState();
+  cityReady=true;if(lab)syncLabScene();else sendCityState();
  });
- document.addEventListener('visibilitychange',()=>{if(!document.hidden)cityTick(true);sendCityState();});
+ document.addEventListener('visibilitychange',()=>{if(lab)syncLabScene();else{if(!document.hidden)cityTick(true);sendCityState();}});
  window.addEventListener('storage',e=>{
   if(e.key===cityStorage+'clock'||e.key===null)cityAnchor=initialAnchor();
   const keys=e.key===null?cityKeys:cityKeys.filter(k=>e.key===cityStorage+k);
@@ -168,4 +174,4 @@ function bootCity(){
  });
  setInterval(cityTick,150);
 }
-bootCity();update();
+bootLab();bootCity();update();

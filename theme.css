@@ -1,0 +1,156 @@
+/* Application surfaces and controls. The chart series keep their own data legend. */
+@media screen {
+  body:not(.capture) {
+    --sand: #fff7e8;
+    --sand-inset: #f5e9d5;
+    --sand-edge: #c9ad8c;
+    --ink: #203642;
+    --muted-ink: #475d63;
+    --basalt: #19323f;
+    --basalt-deep: #142a36;
+    --basalt-edge: #607e87;
+    --on-basalt: #fff2dc;
+    --teal: #165b5d;
+    --teal-hover: #10494c;
+    --aqua-wash: #cbe8df;
+    --aqua-ink: #143e42;
+    --copper-ink: #874320;
+    --copper-wash: #ffe1c4;
+    --control-edge: #80725c;
+    --disabled-bg: #e2ded2;
+    --disabled-ink: #555e5d;
+    --line: #d8c8b1;
+    --focus-inner: #152f3d;
+    --focus-outer: #ffae70;
+
+    /* Reading surfaces across the City, the Lab, and the saved-design editors. */
+    & :where(.chart, #grid article, .designs article, .water-summary, #overview, #domainStudy,
+      #referenceControl, #waterExperiment, #balance, #basis, main > details) {
+      background: var(--sand);
+      color: var(--ink);
+      border: 1px solid var(--sand-edge);
+      border-radius: 10px;
+      box-shadow: 0 2px 8px #172b3812;
+    }
+    & :where(.chart .chart, .pack-info, .designs details > div, .water-summary .water-summary) {
+      background: var(--sand-inset);
+      color: var(--ink);
+      border-color: var(--sand-edge);
+      box-shadow: none;
+    }
+    & .designs article > .lab-primary { background: transparent; border: 0 }
+    & :where(#basis, main > details) { color: var(--ink) }
+    & :where(.lab-primary > span, .lab-primary > small, .city-design-name, .settings-summary,
+      #overview small, .mast, .designs .settings-summary) { color: var(--muted-ink) }
+    & :where(.result, .water-outcome, .energy-outcome) { color: var(--teal) }
+    & :where(.water-outcome.short, .energy-outcome.short) { color: var(--copper-ink) }
+    & :where(dl > div, td, th, .purchaseCost) { border-color: var(--line) }
+    & :where(summary, main a:not(.lab-wordmark)) { color: var(--teal) }
+    & :where(summary:hover, main a:not(.lab-wordmark):hover) { color: var(--copper-ink) }
+    & summary::marker { color: var(--teal) }
+    & :where(#cityApplyStatus, #copied:not(:empty)) {
+      background: var(--aqua-wash); color: var(--aqua-ink); border-radius: 6px;
+    }
+    & #copied:not(:empty) { padding: 3px 7px }
+    &.live-city #grid article { background: #fff7e8f2; border-top: 3px solid var(--teal) }
+    &:not(.scenario-lab) main > header {
+      width: fit-content; max-width: 100%; background: #fff7e8f2; color: var(--ink);
+      border: 1px solid var(--sand-edge); border-radius: 10px; padding: 10px 16px;
+    }
+    & :where(#labWindow, #labTransport, #cityConsole, #tabs, #labTrend.chart) {
+      background-color: var(--basalt);
+      border-color: var(--basalt-edge);
+      color: var(--on-basalt);
+    }
+    & :where(#tabs, #labTransport, #cityConsole, #labWindow.compact) { background: var(--basalt-deep) }
+    & :where(#labTrend > summary, #cityJump > summary, #labTransport label, #mobileDomain,
+      #cityClock, #cityDate, #cityConditions, #cityRate) { color: var(--on-basalt) }
+    & :where(#cityJump > summary, #labTrend > summary):hover { color: var(--aqua) }
+    & #cityJump > summary::marker { color: var(--aqua) }
+    & #cityConditions.event { color: var(--copper) }
+    & .scene-caption > :is(span, strong) {
+      background: var(--basalt-deep); border-color: var(--basalt-edge); color: var(--on-basalt);
+    }
+    & .scene-caption > .alert { background: var(--copper-wash); color: #653213; border-color: #b4774c }
+    & :where(.chart canvas.pack, .pack) {
+      background: radial-gradient(ellipse at 50% 86%, #315363, var(--basalt-deep) 76%);
+      border-color: var(--basalt-edge);
+    }
+
+    /* Controls inherit one role, including controls built when a design is saved. */
+    & :where(button) {
+      --btn-bg: var(--sand);
+      --btn-fg: var(--ink);
+      --btn-edge: var(--control-edge);
+      --btn-hover-bg: var(--sand-inset);
+      --btn-hover-fg: var(--ink);
+      --btn-hover-edge: var(--teal);
+      background: var(--btn-bg);
+      color: var(--btn-fg);
+      border: 1px solid var(--btn-edge);
+      border-radius: 6px;
+      box-shadow: none;
+      backdrop-filter: none;
+    }
+    & :where(.primary-action, .city-apply, #sizeGrid button[aria-pressed="true"]) {
+      --btn-bg: var(--teal); --btn-fg: var(--sand); --btn-edge: var(--teal);
+      --btn-hover-bg: var(--teal-hover); --btn-hover-fg: var(--sand); --btn-hover-edge: var(--teal-hover);
+    }
+    & :where(#tabs button, #domainBar button) {
+      --btn-bg: transparent; --btn-fg: var(--on-basalt); --btn-edge: transparent;
+      --btn-hover-bg: #2f4e5c; --btn-hover-fg: var(--on-basalt); --btn-hover-edge: var(--basalt-edge);
+    }
+    & :where(#tabs #viewCity) { --btn-edge: var(--basalt-edge) }
+    & :where(#tabs button, #domainBar button, #cityViewActions button)[aria-pressed="true"],
+    & #labCompact[aria-expanded="false"] {
+      --btn-bg: var(--aqua-wash); --btn-fg: var(--aqua-ink); --btn-edge: #5c938a;
+      --btn-hover-bg: #b8ded2; --btn-hover-fg: var(--aqua-ink); --btn-hover-edge: var(--teal);
+    }
+    & #sizeGrid button.covered:not([aria-pressed="true"]) { --btn-bg: var(--aqua-wash); --btn-fg: var(--aqua-ink) }
+    & #sizeGrid button[aria-pressed="true"] { outline: 2px solid var(--teal); outline-offset: 1px }
+    & #overview button { color: var(--teal); text-decoration-thickness: 1px }
+    & button:enabled:hover {
+      background: var(--btn-hover-bg); color: var(--btn-hover-fg); border-color: var(--btn-hover-edge);
+    }
+    & button:enabled:active { box-shadow: inset 0 0 0 1px currentColor }
+    & :is(button, input, select, textarea):disabled {
+      background: var(--disabled-bg); color: var(--disabled-ink);
+      border-color: #aaa99a; opacity: 1; cursor: not-allowed;
+    }
+    & :where(select, textarea, input:not([type="range"], [type="checkbox"], [type="radio"], [type="hidden"])):enabled {
+      background: var(--sand); color: var(--ink); border: 1px solid var(--control-edge);
+      border-radius: 6px; color-scheme: light;
+    }
+    & :where(select, textarea, input:not([type="range"], [type="checkbox"], [type="radio"], [type="hidden"])):enabled:hover {
+      border-color: var(--teal);
+    }
+    & option { background: var(--sand); color: var(--ink) }
+    & :where(input, textarea)::placeholder { color: var(--muted-ink); opacity: 1 }
+    & :where(input[type="range"], input[type="checkbox"], input[type="radio"], progress) { accent-color: var(--teal) }
+    & #labTransport input { accent-color: var(--copper) }
+    & progress { background: var(--sand-inset); border-radius: 4px; overflow: hidden }
+    & progress::-webkit-progress-bar { background: var(--sand-inset) }
+    & progress::-webkit-progress-value { background: var(--teal) }
+    & progress::-moz-progress-bar { background: var(--teal) }
+    @media (forced-colors: none) {
+      & input[type="checkbox"] {
+        appearance: none; display: inline-grid; place-content: center; flex-shrink: 0;
+        inline-size: 1em; block-size: 1em; min-inline-size: 1em; padding: 0;
+        background: var(--sand); color: var(--sand); border: 1px solid var(--control-edge);
+        border-radius: 3px; vertical-align: middle;
+      }
+      & input[type="checkbox"]:checked { background: var(--teal); border-color: var(--teal) }
+      & input[type="checkbox"]:checked::after {
+        content: ""; width: .49em; height: .25em; margin-top: -.14em;
+        border: solid currentColor; border-width: 0 0 2px 2px; transform: rotate(-45deg);
+      }
+      & #labTransport input[type="checkbox"]:checked { border-color: var(--aqua) }
+    }
+    & :where(#grid, .chart, .designs, #domainStudy) :where(a, button, input, select, textarea, summary):focus-visible,
+    & :where(a, button, input, select, textarea, summary, [tabindex="0"]):focus-visible {
+      outline: 2px solid var(--focus-inner); outline-offset: 0;
+      box-shadow: 0 0 0 4px var(--focus-outer);
+    }
+    & #sizeGrid button:focus-visible { outline: 2px solid var(--focus-inner); outline-offset: 0 }
+  }
+}

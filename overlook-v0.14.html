@@ -1488,8 +1488,56 @@ function sync(){
   $("progressRow").hidden=state.scenario==="normal";$("progress").value=state.eventMinute;
   $("phase").textContent=(state.eventMinute<60?"Developing":state.eventMinute<=120?"Peak":"Easing")+" · "+Math.round(state.eventMinute)+" / 180 min";
 }
+let labCamera=null;
+function setLabMotion(seconds){
+  motion.bus=13+seconds;motion.truck=2+seconds;motion.walk=seconds;
+  motion.wind=seconds;motion.dustOffset=cycle(2*seconds,width);
+}
+function renderLabMinute(minute){
+  // Both sides of the A/B comparison see one fixed reference street. Deriving
+  // traffic and weather from the cursor makes a reverse seek reproduce the frame.
+  const m=clamp(minute,0,180),camera=labCamera;
+  const event=camera.scenario!=="normal"&&m>0&&m<180;
+  const seconds=media.matches?0:m*camera.stepMs/1000;
+  if(event&&street.mode!=="alert"){
+    state.minute=840;state.scenario="normal";state.intensity=0;
+    setLabMotion(0);visit.number=null;visit.riders=null;departures.clear();
+    street.mode="normal";street.entry=null;
+    closeStreet(normalActors(daylight()),0);
+  }
+  state.minute=840+m;state.eventMinute=m;state.scenario=event?camera.scenario:"normal";
+  state.intensity=event?clamp(Math.min(m/60,1,(180-m)/60)):0;
+  setLabMotion(seconds);
+  if(event)setAlertTime(m);
+  else{
+    street.mode="normal";street.entry=null;departures.clear();visit.number=null;visit.riders=null;
+  }
+  draw();
+}
+function selectLabFrame(next){
+  if(!labCamera)labCamera={cityMotion:{...motion}};
+  const camera=labCamera;
+  if(camera.season!==next.season||camera.scenario!==next.scenario){
+    street.mode="normal";street.entry=null;
+  }
+  camera.season=state.season=next.season;camera.scenario=next.scenario;
+  camera.minute=clamp(next.labMinute,0,180);camera.received=performance.now();camera.lastPaint=0;
+  camera.stepMs=Number.isFinite(next.labStepMs)?clamp(next.labStepMs,100,1000):240;
+  state.external=true;state.queue=2;
+  const play=next.playing&&!media.matches;
+  if(state.playing!==play)setPlaying(play);
+  renderLabMinute(camera.minute);sync();schedule();
+}
+
 function loop(ts){
   frame=0;if(!state.playing||document.hidden)return;
+  if(labCamera){
+    if(ts-labCamera.lastPaint>=40){
+      const fraction=clamp((ts-labCamera.received)/labCamera.stepMs);
+      renderLabMinute(labCamera.minute+fraction);labCamera.lastPaint=ts;
+    }
+    schedule();return;
+  }
   // Resume from the visible frame after tab suspension.
   if(previous){const dt=Math.min((ts-previous)/1000,.15);advance(dt);draw();}
   previous=ts;if(ts-uiTime>170){sync();uiTime=ts;}schedule();
@@ -1498,6 +1546,14 @@ function schedule(){if(ready&&state.playing&&!document.hidden&&!frame)frame=requ
 function setPlaying(value){state.playing=!!value;previous=0;if(!value&&frame){cancelAnimationFrame(frame);frame=0;}sync();schedule();}
 function setState(next){
   if(!next||typeof next!=="object")return;
+  if(Number.isFinite(next.labMinute)&&Object.hasOwn(seasons,next.season)&&Object.hasOwn(conditions,next.scenario)){
+    selectLabFrame(next);return;
+  }
+  if(labCamera){
+    Object.assign(motion,labCamera.cityMotion);labCamera=null;
+    street.mode="normal";street.entry=null;departures.clear();visit.number=null;visit.riders=null;
+    next={...next,seek:true};
+  }
   if(typeof next.fullPanorama==="boolean"&&next.fullPanorama!==fullPanorama)selectPanorama(next.fullPanorama);
   const prevScenario=state.scenario,prevPhase=state.eventMinute;
   if(Object.hasOwn(seasons,next.season))state.season=next.season;
