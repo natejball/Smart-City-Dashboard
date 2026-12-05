@@ -115,10 +115,14 @@ body.capture{background:#fff}
 #designs .energy-outcome.short{color:#77371a}#designs dl{margin-bottom:12px}#designs dd{white-space:normal;text-align:right;font-size:1rem}
 #designs details{margin-top:12px}#energyPeriod{margin:8px 0 12px}
 @media print{.capture #energyStudy>details[open],.capture #designs details[open]{display:block}}
-.water-fold>summary,#waterForm details>summary{font-size:1rem;font-weight:650;padding:4px 0}.water-stack>details{margin:0}.water-stack .water-outcome{font:600 clamp(1.25rem,2vw,1.65rem) Georgia,serif;margin:12px 0;color:#184c43}.water-stack .water-outcome.short{color:#77371a}#waterCards>.chart{align-self:start}#waterForm select{max-width:55%}.water-fold>summary{cursor:pointer}#waterBaseline{margin:12px 0}</style></head><body><canvas id="horizon" aria-hidden="true"></canvas><main>
-<div id="tabs" aria-label="Workspace"><button id="opsTab">City Operations</button><button id="labTab">Scenario Lab</button></div><header><div class="mast">Belmont Systems Consortium &nbsp; / &nbsp; Phase 1 master plan</div><h1>City Operations</h1><p>West Valley, Arizona &nbsp;·&nbsp; Simulated telemetry &nbsp;·&nbsp; Provisional design values</p><p class="report-state" id="reportState"></p></header>
-<nav aria-label="Simulation controls"><div class="scenario-controls"><label>Scenario <select id="scenario"></select></label><button id="testLoad">Test this load in Scenario Lab</button></div><label>Event progression <input id="phase" type="range" min="0" max="180" value="0"></label><output id="clock"></output><button id="play">Replay</button></nav>
-<p id="note"></p><section id="grid" aria-label="Six operational domains"></section><section id="builder" hidden aria-label="Battery design editor">
+.water-fold>summary,#waterForm details>summary{font-size:1rem;font-weight:650;padding:4px 0}.water-stack>details{margin:0}.water-stack .water-outcome{font:600 clamp(1.25rem,2vw,1.65rem) Georgia,serif;margin:12px 0;color:#184c43}.water-stack .water-outcome.short{color:#77371a}#waterCards>.chart{align-self:start}#waterForm select{max-width:55%}.water-fold>summary{cursor:pointer}#waterBaseline{margin:12px 0}</style><link rel="stylesheet" href="city.css"></head><body><canvas id="horizon" aria-hidden="true"></canvas><main>
+<div id="tabs" aria-label="Workspace"><button id="opsTab">City Operations</button><button id="labTab">Scenario Lab</button><button id="viewCity" type="button" hidden>View city</button></div><header><div class="mast">Belmont Systems Consortium &nbsp; / &nbsp; Phase 1 master plan</div><h1>City Operations</h1><p>West Valley, Arizona &nbsp;·&nbsp; Simulated telemetry &nbsp;·&nbsp; Provisional design values</p><p class="report-state" id="reportState"></p></header>
+<section id="cityConsole" hidden aria-label="Live city clock and conditions"><div class="city-strip">
+<div><span id="cityDate"></span><time id="cityClock"></time></div><div><span id="citySeason"></span><strong id="cityConditions"></strong></div>
+<span id="cityRate">1 city day every 4 minutes</span></div>
+<details id="cityJump"><summary>Jump to date &amp; time</summary><form id="jumpForm"><label for="cityWhen">Belmont time (MST)</label><input id="cityWhen" type="datetime-local" min="1000-01-01T00:00" max="9999-12-31T23:59" required><button>Set city time</button></form></details></section>
+<nav hidden aria-label="Lab simulation controls"><div class="scenario-controls"><label>Scenario <select id="scenario"></select></label><label id="upperHeatLabel" hidden><input type="checkbox" id="upperHeat">820 MW upper-end stress test</label></div><label>Event progression <input id="phase" type="range" min="0" max="180" value="0"></label><output id="clock"></output><button id="play">Replay</button></nav>
+<p id="note" hidden></p><section id="grid" aria-label="Six operational domains"></section><section id="builder" hidden aria-label="Battery design editor">
 <div class="builder-layout"><form id="batteryForm" class="chart"><h2>Design specifications</h2>
 <label>Design name<input id="bdName" maxlength="64" required value="Four-hour battery"></label>
 <label>Discharge power (MW)<input id="bdPower" type="number" required min="0" max="100000" step="any" value="60"></label>
@@ -156,7 +160,7 @@ body.capture{background:#fff}
 <label>Potable treatment (kWh/million gal)<input name="treatKwh" required type="number" min="0" max="100000" step="any" value="250"></label>
 <label>Distribution pumping (kWh/million gal)<input name="pumpKwh" required type="number" min="0" max="100000" step="any" value="1150"></label>
 <p>Defaults use EPA's typical surface-water system. Conveyance and treatment apply to potable intake, including tank refills. Distribution applies when water is delivered, including tank withdrawals. Reclaimed water arrives treated and uses the same distribution intensity as a planning assumption. <a href="https://www.epa.gov/sites/production/files/2015-04/documents/epa816f13004.pdf" target="_blank" rel="noopener">EPA water system energy benchmarks, figure 1</a></p></details>
-<details><summary>Irrigation and reuse assumptions</summary><p>Phoenix's Water Resources Element reports that homes used about 68% of production and that 40% of residential use was outdoors. These figures provide a regional reference. Belmont assumes 20% of end use is landscape irrigation eligible for Class A+ reclaimed water. Adjust the share to reflect local demand and connections. The reclaimed supply input represents water available for delivery to those landscapes. <a href="https://www.phoenix.gov/pddsite/Documents/PZ/pdd_pz_pdf_00170.pdf" target="_blank" rel="noopener">Phoenix planning data, p. 324</a> · <a href="https://azdeq.gov/type-2-reclaimed-water-GP-direct-reuse-class-reclaimed-water" target="_blank" rel="noopener">Arizona DEQ Class A+ reuse guidance</a></p></details>
+<details><summary>Irrigation and reuse assumptions</summary><p>Phoenix's Water Resources Element reports that homes used about 68% of production and that 40% of residential use was outdoors. These figures provide a regional reference. Belmont assumes 20% of end use is landscape irrigation eligible for Class A+ reclaimed water. Adjust the share to reflect local demand and connections. The reclaimed supply input represents water available for supplemental campus cooling and eligible landscapes. <a href="https://www.phoenix.gov/pddsite/Documents/PZ/pdd_pz_pdf_00170.pdf" target="_blank" rel="noopener">Phoenix planning data, p. 324</a> · <a href="https://azdeq.gov/type-2-reclaimed-water-GP-direct-reuse-class-reclaimed-water" target="_blank" rel="noopener">Arizona DEQ Class A+ reuse guidance</a></p></details>
 <details><summary>Water rates and installation costs</summary>
 <label>Potable water ($/1,000 gal)<input name="potableRate" required type="number" min="0" max="1000" step="any" value="2.73"></label>
 <label>Reclaimed water ($/1,000 gal)<input name="reuseRate" required type="number" min="0" max="1000" step="any" value="0.94"></label>
@@ -207,7 +211,7 @@ body.capture{background:#fff}
 <section class="chart water-summary"><h2>Design performance</h2><p id="wastePreviewTime"></p><dl id="wastePreview"></dl>
 <div class="water-actions"><button id="wasteLoadA">Test as Design A</button><button id="wasteLoadB">Test as Design B</button></div></section></div>
 <section class="chart"><h2>Saved waste designs</h2><p>Saved in this browser on this device.</p><div id="savedWaste" class="water-actions"></div></section></section>
-<section id="lab" hidden><div id="domainBar" role="group" aria-label="Lab domains"></div>
+<section id="lab" hidden><div id="domainBar" role="group" aria-label="Lab domains"></div><output id="cityApplyStatus" role="status"></output>
 <section id="wasteLab" class="water-stack" hidden aria-label="Circular waste and air quality comparison">
 <section class="chart"><h2>Circular waste and air quality comparison</h2><p id="wastePeriod"></p>
 <div class="water-actions"><button id="labWasteBuilder">Design a waste system</button><button id="wasteStress">Test the extreme dust storm</button></div>
@@ -278,7 +282,7 @@ body.capture{background:#fff}
 <div class="water-key"><span><i style="background:#5684a0"></i>Direct potable</span><span><i style="background:#24857a"></i>Tank withdrawal</span><span><i style="background:#9765a0"></i>Reclaimed irrigation</span><span><i style="background:#ce8b27"></i>Emergency reserve</span><span><i style="background:#b75c48"></i>Unmet demand</span><span><i style="height:2px;background:#19342f"></i>Demand after conservation</span></div>
 <svg id="waterFlow" role="img"></svg><p id="waterFlowReading"></p><p id="waterEndUse"></p>
 <h3>Working tank levels</h3><div class="chart-key"><span>Design A</span><span>Design B</span></div><svg id="waterReserve" role="img"></svg><p id="waterReserveReading"></p></details>
-<details class="chart"><summary>Water balance and planning assumptions</summary><p>Baseline potable supply is provisionally 18 MGD. Gross demand of 150 gallons per resident per day includes the modeled distribution loss, pending team confirmation. System-wide conservation reduces gross demand proportionally. Targeted irrigation savings apply only to remaining eligible end use. Reclaimed water serves that irrigation first. Potable supply and tank withdrawals serve the remaining demand, prioritizing potable-only uses and modeled losses. Only surplus potable supply refills the tank. Each elapsed minute uses its ending flow divided by 1,440 to calculate million gallons. The starting reading transfers no water. A separate standby outlet can release reserve water into any remaining shortfall. Refill uses surplus potable supply after the working tank is full. The model assumes sufficient distribution pressure.</p></details></section>
+<details class="chart"><summary>Water balance and planning assumptions</summary><p>Baseline potable supply is provisionally 18 MGD. Gross demand of 115 gallons per resident per day includes the modeled distribution loss, pending team confirmation. System-wide conservation reduces gross demand proportionally. Targeted irrigation savings apply only to remaining eligible end use. When a campus design is linked, reclaimed water serves supplemental cooling first and eligible irrigation second. Potable supply and tank withdrawals serve the remaining demand, prioritizing potable-only uses and modeled losses. Only surplus potable supply refills the tank. Each elapsed minute uses its ending flow divided by 1,440 to calculate million gallons. The starting reading transfers no water. A separate standby outlet can release reserve water into any remaining shortfall. Refill uses surplus potable supply after the working tank is full. The model assumes sufficient distribution pressure.</p></details></section>
 <details id="waterBaseline" class="chart water-fold" hidden><summary>Compare baseline scenarios</summary></details><label id="referenceControl">Compare with <select id="compare"></select></label>
 <section id="overview" hidden><h2 id="overviewTitle">Scenario overview</h2>
 <table><thead><tr><th scope="col">Domain metric</th><th scope="col" id="overviewCurrent"></th><th scope="col" id="overviewRef"></th></tr></thead><tbody id="overviewRows"></tbody></table></section>
@@ -307,25 +311,29 @@ body.capture{background:#fff}
 <div class="table-wrap"><table><thead><tr><th scope="col">Metric</th><th scope="col" id="currentName"></th><th scope="col" id="refName"></th></tr></thead><tbody id="studyRows"></tbody></table></div>
 <label>Plot metric <select id="metric"></select></label>
 <div class="chart-key"><span>Selected scenario</span><span>Comparison</span></div><svg id="trend" role="img"></svg>
-<details><summary>Model assumptions</summary><p id="studyMethod"></p></details></section><button id="share">Copy experiment link</button><span id="copied" role="status"></span></section><footer id="basis"></footer><details><summary>Planning assumptions and sources</summary><p>The 455 MW municipal peak scales Tucson Electric Power’s 2025 retail peak to Belmont’s population. One 40 MW IT facility at an assumed hot-hour PUE of 1.34 adds 53.6 MW. The combined 508.6 MW peak rounds to 509 MW. Conditions develop through 15:00 MST, then hold through 16:00. In the final hour extreme events return toward normal summer conditions, while seasonal scenarios hold their 15:00 levels. These extensions are illustrative. Battery discharge accumulates throughout the three-hour run. The model assumes 300 MW of installed solar. <a href="https://www.sec.gov/Archives/edgar/data/100122/000010012226000006/tep-20251231.htm">TEP annual report</a> · <a href="https://www.ironmountain.com/data-centers/locations/na/phoenix/azp-2">Phoenix IT capacity reference</a></p></details>
+<details><summary>Model assumptions</summary><p id="studyMethod"></p></details></section><button id="share">Copy experiment link</button><span id="copied" role="status"></span></section><footer id="basis"></footer><details><summary>Planning assumptions and sources</summary><p>Belmont’s project brief (pp. 2–4, 6–7) gives a municipal average of 300–360 MW and a summer peak of 650–820 MW excluding heavy industry. The reference year is calibrated near 330 MW. Estimated seasonal peaks are 390 MW in winter, 470 in spring, 490 in fall, and 650 on a typical hot summer day. Extreme summer heat reaches 735 MW. The Lab can stress the municipal system at 820 MW. At the central heat peak, 40 MW of IT at a 1.34 power usage effectiveness adds 53.6 MW for a combined 788.6 MW. Building cooling is included in municipal load. Municipal demand before water conservation is 20.93 MGD. The conservation target is under 85 GPCD (under 15.47 MGD). The reference potable supply is provisionally 18 MGD.</p>
+<p>City Operations uses Belmont local time (MST). Each date has a repeatable 20% chance of one three-hour event. Heat is eligible in summer. The clock runs while the dashboard is closed. Inventories and queues carry across midnight. Each calendar year opens with the installed designs’ starting inventories and empty queues. Changing a design recalculates that planning year with the new equipment.</p><p>In Scenario Lab, Conditions develop through 15:00 MST, then hold through 16:00. In the final hour extreme events return toward normal summer conditions, while seasonal scenarios hold their 15:00 levels. These extensions are illustrative. Battery discharge accumulates throughout the three-hour run. The model assumes 300 MW of installed solar. <a href="https://www.sec.gov/Archives/edgar/data/100122/000010012226000006/tep-20251231.htm">Regional utility context (TEP)</a> · <a href="https://www.ironmountain.com/data-centers/locations/na/phoenix/azp-2">Phoenix IT capacity reference</a></p></details>
 <script>
 // Shared design assumptions. Replace with the signed CIRA handoff before submission.
-const design = {population:182000, homes:80000, gpcd:150, cityPeak:455, peakPue:1.34, solarCapacity:300, waterSupply:18, itLoad:40, gridImportLimit:140};
+const design = {population:182000, homes:80000, gpcd:115, cityPeak:735, peakPue:1.34, solarCapacity:300, waterSupply:18, itLoad:40, gridImportLimit:140};
 const averageDemand = design.population * design.gpcd / 1e6;
 // Illustrative 15:00 MST end states. Water factors scale the average daily demand.
 const scenarios = {
- spring:{name:'Spring · normal',temp:84,solar:230,city:245,pue:1.14,water:0.96,loss:4,freight:185,headway:6,delay:34,indoor:74,cooling:48,pm:15,diversion:64,collection:98,note:'Mild spring temperatures limit cooling demand while afternoon solar output remains strong.'},
- summer:{name:'Summer · normal',temp:104,solar:240,city:300,pue:1.18,water:1.26,loss:4,freight:180,headway:6,delay:35,indoor:76,cooling:95,pm:14,diversion:64,collection:98,note:'Solar generation and grid imports cover the afternoon load.'},
- fall:{name:'Fall · normal',temp:87,solar:190,city:258,pue:1.15,water:0.98,loss:4,freight:182,headway:6,delay:35,indoor:75,cooling:56,pm:17,diversion:64,collection:98,note:'Cooling demand eases from summer levels as shorter days reduce afternoon solar output.'},
- winter:{name:'Winter · normal',temp:66,solar:150,city:212,pue:1.11,water:0.80,loss:4,freight:175,headway:6,delay:33,indoor:71,cooling:18,pm:12,diversion:64,collection:98,note:'Winter has the lowest afternoon cooling load and the lowest solar output of the four normal seasons.'},
- heat:{name:'Extreme heat · 118°F',temp:118,solar:222,city:design.cityPeak,pue:design.peakPue,water:1.40,loss:4,freight:165,headway:7,delay:39,indoor:80,cooling:145,pm:23,diversion:64,collection:95,note:'Building cooling and compute overhead rise together. Storage covers demand above the grid-import limit.'},
- dust:{name:'Extreme dust storm',temp:100,solar:120,city:294,pue:1.22,water:1.22,loss:4,freight:48,headway:14,delay:52,indoor:77,cooling:90,pm:210,diversion:64,collection:81,note:'Dust reduces solar output and visibility. Freight throughput falls as shuttles run farther apart.'}
+ spring:{name:'Spring · normal',temp:84,solar:230,city:470,pue:1.14,water:0.96,loss:4,freight:185,headway:6,delay:34,indoor:74,cooling:48,pm:15,diversion:64,collection:98,note:'Mild spring temperatures limit cooling demand while afternoon solar output remains strong.'},
+ summer:{name:'Summer · normal',temp:104,solar:240,city:650,pue:1.18,water:1.26,loss:4,freight:180,headway:6,delay:35,indoor:76,cooling:95,pm:14,diversion:64,collection:98,note:'Afternoon cooling raises demand. Solar and contracted imports cover part of that load.'},
+ fall:{name:'Fall · normal',temp:87,solar:190,city:490,pue:1.15,water:0.98,loss:4,freight:182,headway:6,delay:35,indoor:75,cooling:56,pm:17,diversion:64,collection:98,note:'Cooling demand eases from summer levels as shorter days reduce afternoon solar output.'},
+ winter:{name:'Winter · normal',temp:66,solar:150,city:390,pue:1.11,water:0.80,loss:4,freight:175,headway:6,delay:33,indoor:71,cooling:18,pm:12,diversion:64,collection:98,note:'Winter has the lowest afternoon cooling load and the lowest solar output of the four normal seasons.'},
+ heat:{name:'Extreme heat · 118°F',temp:118,solar:222,city:design.cityPeak,pue:design.peakPue,water:1.40,loss:4,freight:165,headway:7,delay:39,indoor:80,cooling:145,pm:23,diversion:64,collection:95,note:'Building cooling and compute overhead rise together. Storage and supplemental imports can cover part of demand above the contracted grid limit.'},
+ dust:{name:'Extreme dust storm',temp:100,solar:120,city:644,pue:1.22,water:1.22,loss:4,freight:48,headway:14,delay:52,indoor:77,cooling:90,pm:210,diversion:64,collection:81,note:'Dust reduces solar output and visibility. Freight throughput falls as shuttles run farther apart.'}
 };
 const byId=id=>document.getElementById(id);
 const selector=byId('scenario'), slider=byId('phase'), play=byId('play');
 for(const [id,s] of Object.entries(scenarios)) selector.add(new Option(s.name,id));
 const saved=new URLSearchParams(location.hash.slice(1));
 if(Object.hasOwn(scenarios,saved.get('scenario'))) selector.value=saved.get('scenario');
+const upperHeat=byId('upperHeat');
+upperHeat.checked=saved.get('upperHeat')==='1';
+upperHeat.onchange=()=>{lastSizing='';update()};
 const duration=180;
 if(saved.has('step') && /^\d{1,2}$/.test(saved.get('step')) && Number(saved.get('step'))<=duration/5) slider.value=Number(saved.get('step'))*5;
 if(/^\d{1,3}$/.test(saved.get('minute')) && Number(saved.get('minute'))<=duration)slider.value=saved.get('minute');
@@ -336,7 +344,7 @@ function intensity(id,minute){
  return 1;
 }
 function baseSample(id,minute){
- const end=scenarios[id], fraction=intensity(id,minute);
+ const end=id==='heat'&&upperHeat.checked?{...scenarios.heat,city:820}:scenarios[id], fraction=intensity(id,minute);
  // Extreme events develop from normal summer conditions. Seasonal runs stay within their season.
  const seasonalStart = {...end, temp:end.temp-2, solar:end.solar*1.08, city:end.city*0.98, cooling:end.cooling*0.96, water:end.water*0.98};
  const start = ['heat','dust'].includes(id) ? scenarios.summer : seasonalStart;
@@ -374,7 +382,7 @@ function setRating(select,index,value){
  if(!Array.from(select.options).some(option=>Number(option.value)===value))select.add(new Option(value+[' MW',' MWh','%'][index],value));
  select.value=String(value);
 }
-let lab=saved.get('view')==='lab';
+let lab=saved.get('view')==='lab'||(!saved.has('view')&&Object.hasOwn(scenarios,saved.get('scenario')));
 const options=[['Power limit (MW)',[0,50,100,150,200]],['Usable energy (MWh)',[0,25,50,100,200]],['Starting charge (%)',[0,25,50,75,100]]];
 const designs=['A','B'].map((name,i)=>{
  const card=document.createElement('article');
@@ -623,7 +631,7 @@ plot.onkeydown=e=>{
 function domainReadings({at,compute,load,battery,waterMW,coolingDelta=0,wasteDelta=0}){
  return [
  ['Energy',[row('Total load',load,'MW',1),row('Municipal load',at('city')+coolingDelta+wasteDelta,'MW',1),row('Solar output',at('solar'),'MW',1),row('Battery discharge',battery,'MW',1),row('Grid imports',Math.max(0,load-at('solar')-battery),'MW',1),row('Added water facility',waterMW,'MW',3),row('Campus in city total',load-at('city')-coolingDelta-wasteDelta-waterMW,'MW',1)],'Total load adds municipal, compute and any selected water facility loads. Imports are capped at '+design.gridImportLimit+' MW. Battery discharge is the power required to balance the model. Installed battery capacity remains to be sized.'],
- ['Water',[row('Demand rate',averageDemand*at('water'),'MGD',1),row('Average daily demand',averageDemand,'MGD',1),row('Supply placeholder',design.waterSupply,'MGD',1),row('Distribution loss',at('loss'),'%',1)],'MGD means million gallons per day. Demand is a flow rate. The 18 MGD supply placeholder is 9.3 MGD below average demand. CIRA supply sizing is pending.'],
+ ['Water',[row('Demand rate',averageDemand*at('water'),'MGD',1),row('Average daily demand',averageDemand,'MGD',1),row('Supply placeholder',design.waterSupply,'MGD',1),row('Distribution loss',at('loss'),'%',1)],'MGD means million gallons per day. Demand is a flow rate. The 18 MGD supply placeholder is 2.93 MGD below average demand. CIRA supply sizing is pending.'],
  ['Mobility',[row('Freight throughput',at('freight'),'trucks/h'),row('Shuttle headway',at('headway'),'min',1),row('C-V2X latency',at('delay'),'ms')],'Freight uses a proposed I-11 logistics corridor. Headway is the interval between neighborhood shuttles. Latency models vehicle-to-infrastructure message delivery.'],
  ['Data / Compute',[row('Facility power',compute,'MW',1),row('Power usage effectiveness',at('pue'),'ratio',2),row('Site cooling WUE',0,'L/kWh',2)],'PUE divides facility power by the fixed '+design.itLoad+' MW IT load. The dry heat-rejection design assumes zero operational cooling-water consumption onsite per IT kWh. Electrical generation and construction water are outside this boundary.'],
  ['Bioclimatic buildings',[row('Outdoor temperature',at('temp'),'°F',1),row('Indoor temperature',at('indoor'),'°F',1),row('Building cooling load',at('cooling'),'MW',1)],'Indoor temperature represents a modeled occupied building. District building cooling electricity is already included in municipal load.'],
@@ -866,14 +874,15 @@ function simulateWater(d,id,horizon=duration){
   const afterSystem=cityGross*(1-d.conservation/100);
   const landscape=afterSystem*(1-scenarios[id].loss/100)*d.irrigationShare/100;
   const irrigationSaved=landscape*d.irrigationCut/100;
-  const irrigation=landscape-irrigationSaved,potableOnly=afterSystem-landscape+campusMGD;
-  const demand=afterSystem-irrigationSaved+campusMGD,reclaimed=Math.min(irrigation,d.reuseLimit);
-  const potableRequired=demand-reclaimed,direct=Math.min(d.supply,potableRequired);
+  const irrigation=landscape-irrigationSaved,potableOnly=afterSystem-landscape;
+  const campusReuse=Math.min(campusMGD,d.reuseLimit),campusGap=campusMGD-campusReuse;
+  const demand=afterSystem-irrigationSaved+campusMGD,reclaimed=campusReuse+Math.min(irrigation,d.reuseLimit-campusReuse);
+  const potableRequired=Math.max(0,demand-reclaimed-campusGap),direct=Math.min(d.supply,potableRequired);
   const need=potableRequired-direct,available=stored;
   const withdrawal=Math.min(need,d.outlet,m?available*1440:(available>0?d.outlet:0));
   const shortfall=Math.max(0,need-withdrawal);
   const emergency=d.reserveMode==='release'?Math.min(shortfall,d.reserveOutlet,m?standby*1440:(standby>0?d.reserveOutlet:0)):0;
-  const unmet=shortfall-emergency;
+  const unmet=shortfall-emergency+campusGap;
   const refill=Math.min(d.supply-direct,m?(d.capacity-stored)*1440:(stored<d.capacity?d.supply-direct:0));
   const standbyRefill=Math.min(Math.max(0,d.supply-direct-refill),m?(d.reserveCapacity-standby)*1440:0);
   const intake=direct+refill+standbyRefill,delivered=direct+withdrawal+reclaimed+emergency;
@@ -890,7 +899,7 @@ function simulateWater(d,id,horizon=duration){
   }
   if(unmet>1e-9&&first===null)first=m;
   const potableOnlyGap=Math.max(0,potableOnly-direct-withdrawal-emergency);
-  frames.push({demand,irrigation,potableOnly,potableOnlyGap,direct,reclaimed,withdrawal,refill,emergency,standby,standbyRefill,unmet,stored,available,pumpMW,treatmentMW,waterMW});
+  frames.push({demand,irrigation,campusReuse,campusGap,potableOnly,potableOnlyGap,direct,reclaimed,withdrawal,refill,emergency,standby,standbyRefill,unmet,stored,available,pumpMW,treatmentMW,waterMW});
  }
  const potableCost=potableVolume*1000*d.potableRate,reuseCost=reuseVolume*1000*d.reuseRate;
  return {frames,unserved,first,ending:stored,minStored,electricity,potableVolume,reuseVolume,conserved,irrigationSavings,potableCost,reuseCost,operatingCost:potableCost+reuseCost,reserveUsed,reserveRefilled,standby};
@@ -916,7 +925,7 @@ function explainWater(f,d){
   return 'The outlet reaches its '+flow(d.outlet)+' limit'+(f.stored>1e-12?' with water still in storage.':' as the tank empties.');
  }
  if(f.refill>1e-9)return 'Surplus supply refills the tank at '+flow(f.refill)+'.';
- if(f.reclaimed>1e-9)return 'Reclaimed water supplies '+flow(f.reclaimed)+' of irrigation. All demand is covered.';
+ if(f.reclaimed>1e-9)return 'Reclaimed water supplies '+flow(f.reclaimed)+' for eligible uses. All demand is covered.';
  if(f.withdrawal>1e-9)return 'Direct supply and tank withdrawals cover demand.';
  return 'Direct supply covers demand.';
 }
@@ -973,7 +982,7 @@ function renderWaterBuilder(){
   ['Standby tank construction',money(reserveBuild(d))],['Initial standby fill',dollars.format(reserveFirstFill(d))],['Three-hour water purchases',dollars.format(run.operatingCost)]]);
  renderMetricList(byId('waterPreviewDetail'),[['Starting working storage',gallons(d.capacity*d.fill/100)],['Working storage at '+time(minute),gallons(f.stored)],
   ['Working tank runtime at current demand',runtime],
-  ['Ending reserve',gallons(run.ending)],['Three-hour demand avoided',gallons(run.conserved)],['Three-hour reclaimed irrigation',gallons(run.reuseVolume)],
+  ['Ending reserve',gallons(run.ending)],['Three-hour demand avoided',gallons(run.conserved)],['Three-hour reclaimed deliveries',gallons(run.reuseVolume)],
   ['Pumping and treatment at '+time(minute),fmt(f.waterMW)+' MW'],['Three-hour electricity',fmt(run.electricity)+' MWh'],
   ['One-time installation estimate',installEstimate(d)]]);
 }
@@ -1117,7 +1126,7 @@ function renderWaterLab(id,minute){
  for(const [label,values] of [
   ['Demand avoided',runs.map(r=>gallons(r.conserved))],
   ['Of which targeted irrigation savings',runs.map(r=>gallons(r.irrigationSavings))],
-  ['Reclaimed irrigation delivered',runs.map(r=>gallons(r.reuseVolume))],
+  ['Reclaimed water delivered',runs.map(r=>gallons(r.reuseVolume))],
   ['Potable intake including refills',runs.map(r=>gallons(r.potableVolume))],
   ['Potable purchases',runs.map(r=>dollars.format(r.potableCost))],
   ['Reclaimed purchases',runs.map(r=>dollars.format(r.reuseCost))],
@@ -1134,7 +1143,7 @@ function renderWaterLab(id,minute){
  const idx=waterFlowSelect.selectedIndex,frames=runs[idx].frames,f=frames[minute];
  const reading=stamp+' · Design '+waterSlots[idx].slot+' · Direct potable '+flow(f.direct)+' · Working tank '+flow(f.withdrawal)+' · Reclaimed '+flow(f.reclaimed)+' · Emergency '+flow(f.emergency)+' · Unmet '+flow(f.unmet)+' · Total demand '+flow(f.demand);
  byId('waterFlowReading').textContent=reading;
- byId('waterEndUse').textContent='Potable-only demand including distribution losses is '+flow(f.potableOnly)+' ('+flow(f.potableOnlyGap)+' unmet). Eligible landscape demand is '+flow(f.irrigation)+' ('+flow(Math.max(0,f.unmet-f.potableOnlyGap))+' unmet).';
+ byId('waterEndUse').textContent='Potable-only demand including distribution losses is '+flow(f.potableOnly)+' ('+flow(f.potableOnlyGap)+' unmet). Eligible landscape demand is '+flow(f.irrigation)+' ('+flow(Math.max(0,f.unmet-f.potableOnlyGap-f.campusGap))+' unmet). Campus reclaimed cooling: '+flow(f.campusReuse)+' delivered, '+flow(f.campusGap)+' unmet.';
  drawWaterPlot(byId('waterFlow'),[frames.map(v=>v.direct),frames.map(v=>v.direct+v.withdrawal),frames.map(v=>v.direct+v.withdrawal+v.reclaimed),frames.map(v=>v.demand-v.unmet),frames.map(v=>v.demand)],minute,true,'MGD',reading);
  const reserve=stamp+' · '+runs.map((r,i)=>'Design '+waterSlots[i].slot+' '+gallons(r.frames[minute].stored)).join(' · ');
  byId('waterReserveReading').textContent=reserve;
@@ -1328,7 +1337,7 @@ const workFields=[
  ['feed','Campus power limit (MW)',60,0,5000,'computeSharedFields'],
  ['water','Cooling water available (L/min)',500,0,1000000,'computeSharedFields'],
  ['powerPrice','Electricity ($/MWh)',80.5,0,10000,'computeSharedFields'],
- ['waterPrice','Cooling water ($/1,000 US gal)',reuseDefaults.potableRate,0,1000,'computeSharedFields']
+ ['waterPrice','Reclaimed cooling water ($/1,000 US gal)',reuseDefaults.reuseRate,0,1000,'computeSharedFields']
 ];
 const computeDefault={name:'Dry cooling',...numericInputs(computeFields)};
 const workDefault=numericInputs(workFields),computeForm=byId('computeForm'),workForm=byId('computeWork');
@@ -1786,10 +1795,11 @@ byId('wasteMetric').onchange=update;
 for(const key of ['wasteTrace','wasteBaseline'])byId(key).ontoggle=()=>{if(lab&&domain==='waste'&&byId(key).open)render()};
 function render(){
  const minute=Number(slider.value),id=selector.value;
- const frame=sample(id,minute),{end,at,load,battery}=frame;
- drawDesert(id,intensity(id,minute));
+ const ops=!lab&&!building;setCityMode(ops);
+ const frame=ops?null:sample(id,minute);
+ if(!ops)drawDesert(id,intensity(id,minute));
  byId('grid').hidden=lab||!!building;byId('lab').hidden=!lab;byId('builder').hidden=building!=='battery';byId('waterBuilder').hidden=building!=='water-design';
- document.querySelector('nav').hidden=building;byId('note').hidden=building;
+ document.querySelector('nav').hidden=!lab;byId('note').hidden=!lab;
  byId('mobilityBuilder').hidden=building!=='mobility-design';
  if(building==='mobility-design')renderMobilityBuilder();
  byId('wasteBuilder').hidden=building!=='waste-design';
@@ -1801,10 +1811,10 @@ function render(){
  if(building==='battery')renderBuilder();
  if(building==='water-design')renderWaterBuilder();
 
- byId('opsTab').setAttribute('aria-pressed',String(!lab&&!building));byId('labTab').setAttribute('aria-pressed',String(lab));
+ byId('opsTab').setAttribute('aria-pressed',String(!lab&&!building));byId('labTab').setAttribute('aria-pressed',String(lab||!!building));
  document.querySelector('h1').textContent=building==='waste-design'?'Waste System Design':building==='building-design'?'Bioclimatic Building Design':building==='compute-design'?'Data Center Design':building==='mobility-design'?'Mobility System Design':building==='water-design'?'Water System Design':building==='battery'?'Battery Design':lab?'Scenario Lab':'City Operations';
  document.title='Belmont | '+document.querySelector('h1').textContent;
- byId('testLoad').hidden=lab;
+ byId('upperHeatLabel').hidden=!lab||id!=='heat';
  byId('energyStudy').hidden=domain!=='energy';byId('domainStudy').hidden=['energy','overview'].includes(domain);
  const baseline=byId('waterBaseline'),reference=byId('referenceControl'),study=byId('domainStudy');
  const referenceFold={water:baseline,mobility:byId('mobilityBaseline'),compute:byId('computeBaseline'),buildings:byId('buildingBaseline'),waste:byId('wasteBaseline')}[domain];
@@ -1817,6 +1827,9 @@ function render(){
  baseline.hidden=domain!=='water';byId('overview').hidden=domain!=='overview';reference.hidden=domain==='energy';
  byId('waterExperiment').hidden=domain!=='water';byId('waterLab').hidden=domain!=='water';
  for(const button of byId('domainBar').children)button.setAttribute('aria-pressed',button.value===domain);
+ byId('basis').textContent='Belmont v1.0.0 · 182,000 residents · 80,000 homes · 20.93 MGD average demand · 788.6 MW combined reference heat peak';
+ if(ops){cityTick(true);writeWorkspaceHash(minute);return;}
+ const {end,at,load,battery}=frame;
  if(lab && domain==='energy'){
   byId('wasteEnergyRead').textContent=wasteEnergy.value==='off'?'Both battery tests use the municipal baseline.':
    'Waste Design '+wasteEnergy.value+' changes municipal load by '+fmt(frame.wasteDelta)+' MW relative to the reference station at '+time(minute)+' MST.';
@@ -1849,77 +1862,20 @@ function render(){
  if(lab && domain==='compute')renderComputeLab(id,minute);
  if(lab && domain==='water'){
   const campus=linkedCompute(computeWater,id);
-  byId('computeWaterRead').textContent=campus?'Compute Design '+computeWater.value+' requests '+fmt(campus.frames[minute].water)+' L/min at '+time(minute)+' MST. Both water designs include the campus as additional potable demand during the three-hour event. Cooling uses its own water allowance. City shortfalls do not feed back into server operation.':'The baseline dry campus uses zero on-site cooling water. Select a compute design to test its event demand.';
- }
- const grid=byId('grid');
- if(!grid.children.length) for(const [name,rows,info] of bands){
-   const article=document.createElement('article');
-   article.innerHTML='<h2>'+name+'</h2><dl>'+rows.map(([label])=>'<div><dt>'+label+'</dt><dd></dd></div>').join('')+'</dl><details><summary>Metric notes</summary><p>'+info+'</p></details>';
-   if(name==='Energy'){
-    const open=document.createElement('button');open.id='openBuilder';open.textContent='Design a battery';article.append(open);
-    open.onclick=openBatteryDesigner;
-   }
-   if(name==='Water'){
-    const water=document.createElement('section');water.className='water-summary';
-    water.innerHTML='<h3>Modeled system · Design A</h3><p id="waterOpsName"></p><dl id="waterOps"></dl><div class="water-actions"><button id="testWater">Test this demand</button><button id="opsWaterBuilder">Design a water system</button></div>';
-    article.append(water);water.querySelector('#testWater').onclick=openWaterLab;water.querySelector('#opsWaterBuilder').onclick=openWaterDesigner;
-   }
-   if(name==='Mobility'){
-    article.querySelectorAll('dt')[1].textContent='Baseline shuttle headway';
-    const section=document.createElement('section');section.className='water-summary';
-    section.innerHTML='<h3>Modeled system · Design A</h3><p></p><dl id="mobilityOps"></dl><div class="water-actions"><button>Test this service</button><button>Design a mobility system</button></div>';
-    section.querySelector('button').onclick=openMobilityLab;section.querySelectorAll('button')[1].onclick=()=>openMobilityDesigner(mobilitySlots[0].design);
-    article.append(section);
-   }
-   if(name==='Circular waste / Air quality'){
-    const labels=article.querySelectorAll('dt');labels[1].textContent='Baseline waste diversion';labels[2].textContent='Baseline collection on schedule';
-    const section=document.createElement('section');section.className='water-summary';
-    section.innerHTML='<h3>Modeled station · Design A</h3><p></p><dl id="wasteOps"></dl><div class="water-actions"><button>Compare waste designs</button><button>Design a waste system</button></div>';
-    const [test,edit]=section.querySelectorAll('button');test.onclick=openWasteLab;edit.onclick=()=>openWasteDesigner(wasteSlots[0].design);article.append(section);
-   }
-   if(name==='Bioclimatic buildings'){
-    const labels=article.querySelectorAll('dt');labels[1].textContent='Baseline indoor temperature';labels[2].textContent='Baseline district cooling';
-    const section=document.createElement('section');section.className='water-summary';
-    section.innerHTML='<h3>Modeled buildings · Design A</h3><p></p><dl id="buildingOps"></dl><div class="water-actions"><button>Compare building designs</button><button>Design a building system</button></div>';
-    const [test,edit]=section.querySelectorAll('button');test.onclick=openBuildingLab;edit.onclick=()=>openBuildingDesigner(buildingSlots[0].design);
-    article.append(section);
-   }
-   if(name==='Data / Compute'){
-    article.querySelector('dt').textContent='Baseline facility power';
-    const section=document.createElement('section');section.className='water-summary';
-    section.innerHTML='<h3>Modeled campus · Design A</h3><p></p><dl id="computeOps"></dl><div class="water-actions"><button>Test this workload</button><button>Design a data center</button></div>';
-    section.querySelector('button').onclick=openComputeLab;section.querySelectorAll('button')[1].onclick=()=>openComputeDesigner(computeSlots[0].design);article.append(section);
-   }
-   grid.append(article);
- }
- bands.forEach(([,rows],i)=>rows.forEach(([,value,unit],j)=>{grid.children[i].querySelectorAll('dd')[j].innerHTML=value+' <small>'+unit+'</small>'}));
- if(!lab&&!building){
-  const wasteSlot=wasteSlots[0],wf=wasteRun(wasteSlot,id).frames[minute],wasteOps=byId('wasteOps');
-  wasteOps.previousElementSibling.textContent=wasteSlot.design.name;
-  renderMetricList(wasteOps,[['Transfer throughput',fmt(wf.throughput)+' t/h'],['Curb and station queues',fmt(wf.waiting)+' t'],
-   ['Outdoor handling during dust alert',fmt(wf.outdoorAlert)+' t/h']]);
-  const buildingSlot=buildingSlots[0],bf=buildingRun(buildingSlot,id).frames[minute],buildingOps=byId('buildingOps');
-  buildingOps.previousElementSibling.textContent=buildingSlot.design.name;
-  renderMetricList(buildingOps,[['Occupied indoor temperature',bf.indoor.toFixed(1)+' °F'],['District cooling electricity',fmt(bf.power)+' MW']]);
-  const computeSlot=computeSlots[0],cf=computeRun(computeSlot,id).frames[minute],details=byId('computeOps');
-  details.previousElementSibling.textContent=computeSlot.design.name;
-  renderMetricList(details,[['IT load served',fmt(cf.it)+' MW'],['Facility power',fmt(cf.power)+' MW'],['Cooling water',fmt(cf.water)+' L/min'],['Batch work waiting',fmt(cf.queue)+' MWh IT']]);
-  const mobility=mobilitySlots[0],mf=mobilityRun(mobility,id).frames[minute],ops=byId('mobilityOps');
-  ops.previousElementSibling.textContent=mobility.design.name;
-  renderMetricList(ops,[['Shuttle interval / target',shuttleInterval(mf.interval)+' / '+fmt(arrivals.target)+' min'],
-   ['Riders waiting',countEstimate(mf.riders)],['Trucks waiting',countEstimate(mf.trucks)]]);
-  const slot=waterSlots[0],d=slot.design,f=waterRun(slot,id).frames[minute];
-  byId('waterOpsName').textContent=d.name;
-  renderMetricList(byId('waterOps'),[['Available potable supply',flow(d.supply)],['Demand after conservation',flow(f.demand)],['Eligible irrigation',flow(f.irrigation)],['Reclaimed delivered',flow(f.reclaimed)],['Working tank',fmt(f.stored)+' / '+fmt(d.capacity)+' million gal'],['Emergency water stored',gallons(f.standby)],['Unmet demand',flow(f.unmet)]]);
+  byId('computeWaterRead').textContent=campus?'Compute Design '+computeWater.value+' requests '+fmt(campus.frames[minute].water)+' L/min at '+time(minute)+' MST. Each water design allocates reclaimed water to campus cooling first, then irrigation. The Lab reports any unmet cooling-water demand separately. City Operations switches to dry cooling when reclaimed water runs short.':'The baseline dry campus uses zero on-site cooling water. Select a compute design to test its event demand.';
  }
  byId('clock').textContent=time(minute)+' MST';
  byId('reportState').textContent=end.name+' · '+byId('clock').textContent;
  byId('note').textContent=minute<=60?end.note:minute<=120?'The model holds the 15:00 conditions through 16:00 MST.':(id==='heat'||id==='dust')?'The modeled event eases toward normal summer conditions by 17:00 MST.':'Seasonal conditions hold at the modeled 15:00 levels through 17:00 MST.';
- byId('basis').textContent='Design basis · '+design.population.toLocaleString('en-US')+' residents · '+design.homes.toLocaleString('en-US')+' homes · '+design.gpcd+' GPCD · '+averageDemand+' MGD average demand · '+Math.round(design.cityPeak+design.itLoad*design.peakPue)+' MW combined planning peak';
+ writeWorkspaceHash(minute);
+}
+function writeWorkspaceHash(minute){
  let hash='#scenario='+selector.value+'&step='+Math.floor(minute/5);
  if(minute%5)hash+='&minute='+minute;
  if(building)hash+='&view='+building;
  if(lab)hash+='&view=lab';
+ if(!lab&&!building)hash+='&view=city';
+ if(upperHeat.checked)hash+='&upperHeat=1';
  if(extraImport.value!=='0')hash+='&extra='+extraImport.value;
  if(lab && supplySelect.value==='A')hash+='&supply=A';
  if(lab)hash+='&domain='+domain+'&compare='+compare.value;
@@ -1951,7 +1907,7 @@ byId('labOpenBuilder').onclick=openBatteryDesigner;
 for(const id of ['energyShortfall','energySizing','energySupply']){
  byId(id).ontoggle=()=>{if(byId(id).open&&lab&&domain==='energy')render()};
 }
-byId('testLoad').onclick=()=>{domain='energy';lab=true;update();byId('labTab').focus()};
+
 byId('opsTab').onclick=()=>{building=false;lab=false;update()};
 byId('labTab').onclick=()=>{if(!lab)domain=building==='waste-design'?'waste':building==='building-design'?'buildings':building==='compute-design'?'compute':building==='mobility-design'?'mobility':building==='water-design'?'water':building==='battery'?'energy':'overview';building=false;lab=true;update()};
 byId('share').onclick=async()=>{stop();try{await navigator.clipboard.writeText(location.href);byId('copied').textContent=' Link copied'}catch{byId('copied').textContent=' Copy the address from your browser'}};
@@ -2086,5 +2042,5 @@ function stop(){
 function update(){stop();render()}
 selector.onchange=()=>{slider.value=0;update()}; slider.oninput=update;
 play.onclick=()=>{if(timer){stop();return}stop();if(Number(slider.value)===duration)slider.value=0;render();play.textContent='Pause';timer=setInterval(()=>{slider.value=Math.min(duration,Number(slider.value)+1);render();if(Number(slider.value)===duration)stop()},240)};
-update();
-</script></main></body></html>
+</script><script src="city-model.js"></script></main>
+<div id="cityViewActions" hidden><button type="button" id="fitCity" aria-pressed="false">Full panorama</button><button type="button" id="backToCity">Back to dashboard</button></div><script src="city-ui.js"></script></body></html>
